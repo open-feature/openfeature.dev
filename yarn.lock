@@ -19460,13 +19460,13 @@ __metadata:
   linkType: hard
 
 "websocket-driver@npm:^0.8.0":
-  version: 0.8.0
-  resolution: "websocket-driver@npm:0.8.0"
+  version: 0.8.2
+  resolution: "websocket-driver@npm:0.8.2"
   dependencies:
     http-parser-js: "npm:>=0.5.1"
     safe-buffer: "npm:>=5.1.0"
     websocket-extensions: "npm:>=0.2.0"
-  checksum: 10c0/94f00a56b0ec9bd42c774df12b896e28d1de4d4320b31d746b72bc271b66bf639fbeada7a393910a25f9c609339ab9067d75d80c4d7a23607d102be1c9d1d6fc
+  checksum: 10c0/5a099a8b5b970d4303fb82abaab9b7e39ed34f48678ff7209d1740e1024195a772894caeec0d56af8398168299101a3f5a71b6e95b622b4d8e32d3b494d7295a
   languageName: node
   linkType: hard
 
