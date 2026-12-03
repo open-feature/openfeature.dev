@@ -1,0 +1,100 @@
+---
+title: OpenFeature Agent Skills
+sidebar_label: Agent Skills
+sidebar_position: 3
+id: agent-skills
+---
+
+<p align="center" class="github-badges">
+  <a href="https://github.com/open-feature/skills">
+    <img alt="work-in-progress" src="https://img.shields.io/badge/status-WIP-yellow" />
+  </a>
+</p>
+
+[OpenFeature Agent Skills](https://github.com/open-feature/skills) teach AI coding agents to write correct OpenFeature code.
+They follow the open [Agent Skills](https://agentskills.io/specification) format, so they work with any agent that supports skills.
+
+## Why use them
+
+AI coding agents write plausible OpenFeature code that fails in quiet ways.
+The code compiles, the flags return their defaults, and nothing reports an error.
+Common examples:
+
+- Evaluating flags before the provider is ready, so every evaluation returns the default value.
+- Passing per-request evaluation context to a [client SDK](/docs/reference/sdks/client), which uses a single static context.
+- Storing per-evaluation state on a shared [hook](/docs/reference/concepts/hooks) instance, which leaks state between concurrent evaluations.
+- Writing tests against a real provider instead of the in-memory provider.
+
+The skills give agents the specification-level facts and the practices the OpenFeature project recommends, and point them at the SDK docs on this site for syntax and versions.
+They're vendor-neutral and work with any [provider](/docs/reference/concepts/provider).
+
+In evals across 50 tasks in 10 languages, the skills raised the share of expectations met from 65% to 98% on Claude Sonnet and from 50% to 96% on Claude Haiku.
+The [skills repository](https://github.com/open-feature/skills/blob/main/CONTRIBUTING.md#eval-evidence) describes how the evals run.
+
+## When to use them
+
+Install the skills in any project where an agent writes or reviews code that uses an OpenFeature SDK, for example:
+
+- adding OpenFeature to an application
+- registering a provider and handling startup failures
+- setting evaluation context per request, user, or transaction
+- writing hooks, event handlers, and tracking calls
+- testing code that depends on feature flags
+
+They aren't meant for managing flags in a feature flag management system, configuring a specific vendor's provider, or authoring a provider.
+For vendor-specific setup, look for a skill from your provider; the OpenFeature skills hand off to it.
+
+## Available skills
+
+Install the core skill and the skill for each SDK you use.
+
+| Skill | Covers |
+| --- | --- |
+| `openfeature` | Core concepts and SDK-agnostic behavior: providers, context, evaluation, hooks, events, tracking, shutdown, client versus server SDKs, and testing |
+| `openfeature-dart` | [Dart and Flutter](/docs/reference/sdks/server/dart) |
+| `openfeature-dotnet` | [.NET](/docs/reference/sdks/server/dotnet), including `OpenFeature.Hosting` |
+| `openfeature-go` | [Go](/docs/reference/sdks/server/go) |
+| `openfeature-java` | [Java](/docs/reference/sdks/server/java) |
+| `openfeature-js` | [Node.js](/docs/reference/sdks/server/javascript), [Web](/docs/reference/sdks/client/web), and [React](/docs/reference/sdks/client/web/react) |
+| `openfeature-kotlin` | [Kotlin](/docs/reference/sdks/client/kotlin) for Android and Kotlin Multiplatform |
+| `openfeature-python` | [Python](/docs/reference/sdks/server/python) |
+| `openfeature-ruby` | [Ruby](/docs/reference/sdks/server/ruby) |
+| `openfeature-swift` | [Swift](/docs/reference/sdks/client/swift) for iOS, macOS, watchOS, and tvOS |
+
+For an SDK without its own skill, the core skill still covers the concepts.
+
+## Installation
+
+### skills.sh
+
+[skills.sh](https://skills.sh) installs skills into most agents:
+
+```bash
+npx skills add https://github.com/open-feature/skills
+```
+
+### Claude Code
+
+Add the marketplace, then install the core skill and the skill for your SDK:
+
+```bash
+/plugin marketplace add open-feature/skills
+/plugin install openfeature@openfeature-skills
+/plugin install openfeature-js@openfeature-skills
+```
+
+### Other agents
+
+Copy the skill folders from [`skills/`](https://github.com/open-feature/skills/tree/main/skills) into the directory your agent loads skills from.
+See your agent's documentation for the location.
+
+## Skills and the MCP server
+
+The skills replace the SDK installation guidance from the [OpenFeature MCP server](/docs/reference/other-technologies/mcp).
+They cover the whole integration, not only installation, and need no server running alongside the agent.
+The MCP server is still useful for evaluating flags from your agent through [OFREP](/docs/reference/other-technologies/ofrep).
+
+## Feedback
+
+AI agents are non-deterministic, so review their changes before you commit them.
+If a skill gives an agent wrong or missing guidance, [open an issue](https://github.com/open-feature/skills/issues) with the agent and model you used, the prompt, and what the agent did.
