@@ -65,17 +65,12 @@ For an SDK without its own skill, the core skill still covers the concepts.
 
 ## Installation
 
-### skills.sh
-
-[skills.sh](https://skills.sh) installs skills into most agents:
-
-```bash
-npx skills add https://github.com/open-feature/skills
-```
+Install the core skill and the skill for your SDK.
+The examples below use `openfeature-js`; swap in the skill for your SDK.
 
 ### Claude Code
 
-Add the marketplace, then install the core skill and the skill for your SDK:
+Add the marketplace, then install the skills:
 
 ```bash
 /plugin marketplace add open-feature/skills
@@ -83,10 +78,56 @@ Add the marketplace, then install the core skill and the skill for your SDK:
 /plugin install openfeature-js@openfeature-skills
 ```
 
+### Codex
+
+Use [skills.sh](https://skills.sh), which installs into the `.agents/skills/` directory that Codex loads:
+
+```bash
+npx skills add https://github.com/open-feature/skills \
+  -a codex --skill openfeature --skill openfeature-js
+```
+
+<details>
+<summary>Gemini CLI</summary>
+
+Install each skill from its folder in the repository:
+
+```bash
+gemini skills install https://github.com/open-feature/skills.git --path skills/openfeature
+gemini skills install https://github.com/open-feature/skills.git --path skills/openfeature-js
+```
+
+</details>
+
+<details>
+<summary>OpenCode</summary>
+
+```bash
+npx skills add https://github.com/open-feature/skills \
+  -a opencode --skill openfeature --skill openfeature-js
+```
+
+</details>
+
+<details>
+<summary>Pi</summary>
+
+```bash
+npx skills add https://github.com/open-feature/skills \
+  -a pi --skill openfeature --skill openfeature-js
+```
+
+</details>
+
 ### Other agents
 
-Copy the skill folders from [`skills/`](https://github.com/open-feature/skills/tree/main/skills) into the directory your agent loads skills from.
-See your agent's documentation for the location.
+Run skills.sh without `-a` or `--skill`, and pick your agent and skills when prompted:
+
+```bash
+npx skills add https://github.com/open-feature/skills
+```
+
+You can also copy the skill folders from [`skills/`](https://github.com/open-feature/skills/tree/main/skills) into the directory your agent loads skills from.
 
 ## Skills and the MCP server
 
