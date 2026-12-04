@@ -61,8 +61,7 @@ export default function AgentSkillsInstall({ skill }: AgentSkillsInstallProps) {
         </Details>
 
         <Details summary={<summary>Antigravity CLI</summary>}>
-          <p>Installs all the skills:</p>
-          <CodeBlock language="bash">{`agy plugin install ${REPO_URL}`}</CodeBlock>
+          <CodeBlock language="bash">{skillsCli(skills, 'antigravity')}</CodeBlock>
         </Details>
 
         <Details summary={<summary>Pi</summary>}>
