@@ -420,6 +420,8 @@ Specifically, you can read more about how the [evaluation API works](/docs/refer
 
 More hands-on tutorials are available on the [OpenFeature Killercoda page](https://killercoda.com/open-feature).
 
+If you use an AI coding agent, install the OpenFeature [Agent Skills](/docs/reference/other-technologies/agent-skills) so it follows the specification when it writes OpenFeature code.
+
 We strive to provide a welcoming, open community.
 If you have any questions - or just want to nerd out about feature flags - the `#OpenFeature` channel in the [CNCF Slack][cncf-slack] is the place for you.
 
