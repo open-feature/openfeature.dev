@@ -44,22 +44,21 @@ export default function AgentSkillsInstall({ skill }: AgentSkillsInstallProps) {
         </p>
         <CodeBlock language="bash">{skillsCli(skills)}</CodeBlock>
 
-        <p>
-          <strong>Claude Code:</strong>
-        </p>
-        <CodeBlock language="bash">
-          {[
-            '/plugin marketplace add open-feature/skills',
-            ...skills.map((name) => `/plugin install ${name}@${MARKETPLACE}`),
-          ].join('\n')}
-        </CodeBlock>
+        <Details summary={<summary>Claude Code</summary>}>
+          <CodeBlock language="bash">
+            {[
+              '/plugin marketplace add open-feature/skills',
+              ...skills.map((name) => `/plugin install ${name}@${MARKETPLACE}`),
+            ].join('\n')}
+          </CodeBlock>
+        </Details>
 
-        <p>
-          <strong>Codex</strong> (in a session, then restart Codex):
-        </p>
-        <CodeBlock language="text">
-          {skills.map((name) => `$skill-installer install ${REPO_URL}/tree/main/skills/${name}`).join('\n')}
-        </CodeBlock>
+        <Details summary={<summary>Codex</summary>}>
+          <p>In a Codex session, then restart Codex:</p>
+          <CodeBlock language="text">
+            {skills.map((name) => `$skill-installer install ${REPO_URL}/tree/main/skills/${name}`).join('\n')}
+          </CodeBlock>
+        </Details>
 
         <Details summary={<summary>Antigravity CLI</summary>}>
           <p>Installs all the skills:</p>
