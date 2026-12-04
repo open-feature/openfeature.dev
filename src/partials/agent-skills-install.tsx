@@ -11,8 +11,9 @@ interface AgentSkillsInstallProps {
 const REPO_URL = 'https://github.com/open-feature/skills';
 const MARKETPLACE = 'openfeature-skills';
 
-function skillsCli(skills: string[], agent: string): string {
-  return `npx skills add ${REPO_URL} \\\n  -a ${agent} ${skills.map((name) => `--skill ${name}`).join(' ')}`;
+function skillsCli(skills: string[], agent?: string): string {
+  const flags = [...(agent ? [`-a ${agent}`] : []), ...skills.map((name) => `--skill ${name}`)].join(' ');
+  return `npx skills add ${REPO_URL} \\\n  ${flags}`;
 }
 
 export default function AgentSkillsInstall({ skill }: AgentSkillsInstallProps) {
@@ -26,8 +27,8 @@ export default function AgentSkillsInstall({ skill }: AgentSkillsInstallProps) {
 
       <div style={{ marginTop: '1rem' }}>
         <p>
-          Install the OpenFeature <Link to="/docs/reference/other-technologies/agent-skills">Agent Skills</Link> so
-          your agent follows the specification instead of guessing: the core <code>openfeature</code> skill
+          Install the OpenFeature <Link to="/docs/reference/other-technologies/agent-skills">Agent Skills</Link> so your
+          agent follows the specification instead of guessing: the core <code>openfeature</code> skill
           {skill ? (
             <>
               {' '}
@@ -36,6 +37,12 @@ export default function AgentSkillsInstall({ skill }: AgentSkillsInstallProps) {
           ) : null}
           .
         </p>
+
+        <p>
+          <strong>Any agent</strong> (via <a href="https://skills.sh">skills.sh</a>, which asks which agents to install
+          into):
+        </p>
+        <CodeBlock language="bash">{skillsCli(skills)}</CodeBlock>
 
         <p>
           <strong>Claude Code:</strong>
@@ -48,27 +55,27 @@ export default function AgentSkillsInstall({ skill }: AgentSkillsInstallProps) {
         </CodeBlock>
 
         <p>
-          <strong>Codex</strong> (via <a href="https://skills.sh">skills.sh</a>):
+          <strong>Codex</strong> (in a session, then restart Codex):
         </p>
-        <CodeBlock language="bash">{skillsCli(skills, 'codex')}</CodeBlock>
+        <CodeBlock language="text">
+          {skills.map((name) => `$skill-installer install ${REPO_URL}/tree/main/skills/${name}`).join('\n')}
+        </CodeBlock>
 
-        <Details summary={<summary>Gemini CLI</summary>}>
-          <CodeBlock language="bash">
-            {skills.map((name) => `gemini skills install ${REPO_URL}.git --path skills/${name}`).join('\n')}
-          </CodeBlock>
+        <Details summary={<summary>Antigravity CLI</summary>}>
+          <p>Installs all the skills:</p>
+          <CodeBlock language="bash">{`agy plugin install ${REPO_URL}`}</CodeBlock>
+        </Details>
+
+        <Details summary={<summary>Pi</summary>}>
+          <p>
+            Installs all the skills; add <code>-l</code> for the current project only:
+          </p>
+          <CodeBlock language="bash">{'pi install git:github.com/open-feature/skills'}</CodeBlock>
         </Details>
 
         <Details summary={<summary>OpenCode</summary>}>
           <CodeBlock language="bash">{skillsCli(skills, 'opencode')}</CodeBlock>
         </Details>
-
-        <Details summary={<summary>Pi</summary>}>
-          <CodeBlock language="bash">{skillsCli(skills, 'pi')}</CodeBlock>
-        </Details>
-
-        <p style={{ marginTop: '1rem', marginBottom: 0 }}>
-          For other agents, run the skills.sh command without <code>-a</code> and pick your agent when prompted.
-        </p>
       </div>
     </details>
   );
