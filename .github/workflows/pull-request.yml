@@ -10,12 +10,12 @@ on:
 
 jobs:
   lint-pr:
-    uses: open-feature/.github/.github/workflows/lint-pr.yml@main
+    uses: open-feature/.github/.github/workflows/lint-pr.yml@bf6b60b3cf6cd1d6abba63d451b5aadedefbc314 # main
     permissions:
       pull-requests: write
 
   component-owners:
-    uses: open-feature/.github/.github/workflows/component-owners.yml@main
+    uses: open-feature/.github/.github/workflows/component-owners.yml@bf6b60b3cf6cd1d6abba63d451b5aadedefbc314 # main
     permissions:
       contents: read
       issues: write
