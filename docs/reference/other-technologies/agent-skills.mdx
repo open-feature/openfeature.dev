@@ -27,23 +27,14 @@ Common examples:
 
 The skills teach agents what the OpenFeature specification requires and the practices the project recommends.
 For API details, they send agents to the current SDK docs on this site, so the guidance stays accurate as the SDKs change.
+Install them in any project where an agent writes or reviews code that uses an OpenFeature SDK.
 They're vendor-neutral and work with any [provider](/docs/reference/concepts/provider).
-
-In evals across 50 tasks in 10 languages, the skills raised the share of expectations met from 65% to 98% on Claude Sonnet and from 50% to 96% on Claude Haiku.
-The [skills repository](https://github.com/open-feature/skills/blob/main/CONTRIBUTING.md#eval-evidence) describes how the evals run.
-
-## When to use them
-
-Install the skills in any project where an agent writes or reviews code that uses an OpenFeature SDK, for example:
-
-- adding OpenFeature to an application
-- registering a provider and handling startup failures
-- setting evaluation context per request, user, or transaction
-- writing hooks, event handlers, and tracking calls
-- testing code that depends on feature flags
 
 They aren't meant for managing flags in a feature flag management system, configuring a specific vendor's provider, or authoring a provider.
 For vendor-specific setup, look for a skill from your provider; the OpenFeature skills hand off to it.
+
+In evals across 50 tasks in 10 languages, the skills raised the pass rate from ~65% to ~98% on Claude Sonnet and from ~50% to ~96% on Claude Haiku.
+The [skills repository](https://github.com/open-feature/skills/blob/main/CONTRIBUTING.md#eval-evidence) describes how the evals run.
 
 ## Available skills
 
@@ -63,7 +54,6 @@ For an SDK without its own skill, the core skill still covers the concepts.
 
 ## Installation
 
-Install the core skill and the skill for your SDK.
 The examples below use `openfeature-js`; swap in the skill for your SDK.
 
 ### Any agent
@@ -75,16 +65,11 @@ Run it without options to pick your agents and skills when prompted:
 npx skills add https://github.com/open-feature/skills
 ```
 
-Or pass the agent and skills directly, for example for OpenCode:
-
-```bash
-npx skills add https://github.com/open-feature/skills \
-  -a opencode --skill openfeature --skill openfeature-js
-```
+Add `-a <agent>` and `--skill <name>` to skip the prompts, as in the OpenCode example below.
 
 You can also copy the skill folders from [`skills/`](https://github.com/open-feature/skills/tree/main/skills) into the directory your agent loads skills from.
 
-The agents below also have their own install commands.
+Some agents also have their own install commands.
 
 ### Claude Code
 
@@ -124,7 +109,12 @@ pi install git:github.com/open-feature/skills
 
 ### OpenCode
 
-OpenCode loads skills from `.agents/skills/`, so use the skills.sh command above with `-a opencode`.
+OpenCode has no install command of its own; use skills.sh, which installs into the `.agents/skills/` directory OpenCode loads:
+
+```bash
+npx skills add https://github.com/open-feature/skills \
+  -a opencode --skill openfeature --skill openfeature-js
+```
 
 ## Skills and the MCP server
 
@@ -134,5 +124,4 @@ The MCP server is still useful for evaluating flags from your agent through [OFR
 
 ## Feedback
 
-AI agents are non-deterministic, so review their changes before you commit them.
 If a skill gives an agent wrong or missing guidance, [open an issue](https://github.com/open-feature/skills/issues) with the agent and model you used, the prompt, and what the agent did.
