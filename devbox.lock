@@ -2,8 +2,8 @@
   "lockfile_version": "1",
   "packages": {
     "github:NixOS/nixpkgs/nixpkgs-unstable": {
-      "last_modified": "2026-11-01T00:57:29Z",
-      "resolved": "github:NixOS/nixpkgs/d357a2b54f0b6dc4aeb4e993190a52cf151b6f24?lastModified=1793494649&narHash=sha256-Thn0OE71NF80ZfOMGCgJvKtbCcnnz0fToT%2Fqsvb%2FGtc%3D"
+      "last_modified": "2026-12-01T01:59:09Z",
+      "resolved": "github:NixOS/nixpkgs/478c8314389ef60a6286b825d8ab363ab62f73bd?lastModified=1796090349&narHash=sha256-5srci57zsJ5GoJXaLjCpxTUI%2FD8FJTt%2BuDCcC4gMcC0%3D"
     },
     "nodejs@24.22.3": {
       "last_modified": "2026-11-28T20:25:06Z",
