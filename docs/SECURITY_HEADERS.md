@@ -29,10 +29,15 @@ Allows scripts from:
 
 **Rationale for googletagmanager.com:** Required for Google Analytics tracking via the gtag.js library.
 
-### style-src 'self' 'unsafe-inline'
-Allows styles from the same origin and inline styles.
+### style-src 'self' 'unsafe-inline' https://fonts.googleapis.com
+Allows styles from:
+- Same origin
+- Inline styles
+- Google Fonts (stylesheets)
 
 **Rationale for 'unsafe-inline':** Tailwind CSS and Docusaurus generate inline styles at runtime. Code syntax highlighting also uses inline styles. Since all content is statically generated and trusted, this is an acceptable trade-off.
+
+**Rationale for fonts.googleapis.com:** The site loads Google Fonts (Architects Daughter, Inter) via CSS @import in src/css/style.css.
 
 ### img-src 'self' data: https:
 Allows images from:
@@ -42,10 +47,13 @@ Allows images from:
 
 **Rationale:** The site uses YouTube video thumbnails, Netlify deployment badge, images from GitHub raw content, and inline SVGs for icons.
 
-### font-src 'self' data:
-Allows fonts from the same origin and data URIs.
+### font-src 'self' data: https://fonts.gstatic.com
+Allows fonts from:
+- Same origin
+- Data URIs
+- Google Fonts (font files)
 
-**Rationale:** Font Awesome is bundled via npm and loaded as data URIs or from the same origin.
+**Rationale:** Font Awesome is bundled via npm and loaded as data URIs or from the same origin. Google Fonts font files are loaded from fonts.gstatic.com.
 
 ### connect-src 'self' https: https://www.google-analytics.com
 Allows network connections to:
@@ -55,15 +63,21 @@ Allows network connections to:
 
 **Rationale:** The site connects to Algolia search API, Google Analytics, and GitHub raw content.
 
-### frame-src https://www.youtube.com https://i.ytimg.com
-Allows embedding content only from YouTube domains.
+### frame-src https://www.youtube.com https://www.youtube-nocookie.com https://i.ytimg.com
+Allows embedding content from:
+- YouTube (standard domain)
+- YouTube privacy-enhanced domain (youtube-nocookie.com)
+- YouTube image domain (i.ytimg.com)
 
-**Rationale:** The site embeds YouTube videos using the `react-lite-youtube-embed` component.
+**Rationale:** The site embeds YouTube videos using the `react-lite-youtube-embed` component, which defaults to the privacy-preserving youtube-nocookie.com domain. Both standard and privacy-enhanced domains are allowed for compatibility.
 
-### media-src https://www.youtube.com https://i.ytimg.com
-Allows media (video/audio) only from YouTube domains.
+### media-src https://www.youtube.com https://www.youtube-nocookie.com https://i.ytimg.com
+Allows media (video/audio) from:
+- YouTube (standard domain)
+- YouTube privacy-enhanced domain (youtube-nocookie.com)
+- YouTube image domain (i.ytimg.com)
 
-**Rationale:** Supports YouTube video playback.
+**Rationale:** Supports YouTube video playback with both standard and privacy-enhanced domains.
 
 ### frame-ancestors 'self'
 Allows the site to be framed only by pages from the same origin.
@@ -137,6 +151,14 @@ npm run validate:security
 node scripts/validate-security-headers.js
 ```
 
+The validator checks:
+- Required headers are present
+- Catch-all scope is explicitly `/*`
+- CSP has no duplicate directives
+- CSP sources are matched as complete tokens (not substrings)
+- frame-ancestors is restricted to 'self' (rejects wildcards)
+- Blank lines in TOML don't break parsing
+
 ### Test Production Headers
 After deployment, verify headers are applied:
 
@@ -154,7 +176,8 @@ Expected headers:
 2. Navigate to the site
 3. Check for CSP violation reports
 4. Test all features:
-   - YouTube video embeds
+   - YouTube video embeds (both standard and privacy-enhanced)
+   - Google Fonts loading
    - Search functionality
    - Navigation
    - Image loading
