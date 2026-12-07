@@ -1,3 +1,10 @@
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: https://www.google-analytics.com; frame-src https://www.youtube.com https://i.ytimg.com; media-src https://www.youtube.com https://i.ytimg.com; frame-ancestors 'self'; worker-src 'self' blob:; child-src 'self' blob:; form-action 'self'; base-uri 'self'; manifest-src 'self'; upgrade-insecure-requests"
+
 [[redirects]]
 from = "/docs/specification/*"
 to = "/specification/:splat"

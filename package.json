@@ -7,6 +7,7 @@
     "lint:md": "wireit",
     "lint:es": "wireit",
     "lint:svg": "wireit",
+    "validate:security": "node scripts/validate-security-headers.js",
     "docusaurus": "docusaurus",
     "submodules": "wireit",
     "start": "wireit",
