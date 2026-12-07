@@ -28,8 +28,14 @@ const CSP_REQUIRED_DIRECTIVES = [
 
 const CSP_REQUIRED_SOURCES = {
   'script-src': ["'self'", "'unsafe-inline'", 'https://www.googletagmanager.com'],
+  'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
   'connect-src': ["'self'", 'https:', 'https://www.google-analytics.com'],
-  'frame-src': ['https://www.youtube.com', 'https://i.ytimg.com'],
+  'frame-src': ['https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://i.ytimg.com'],
+  'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
+};
+
+const CSP_SECURITY_RESTRICTIONS = {
+  'frame-ancestors': ["'self'"],
 };
 
 function parseNetlifyToml(content) {
@@ -42,29 +48,45 @@ function parseNetlifyToml(content) {
     const line = lines[i].trim();
 
     if (line === '[[headers]]') {
+      if (currentHeader && Object.keys(currentHeader.values).length > 0) {
+        headersSection.push(currentHeader);
+      }
       inHeadersSection = true;
-      currentHeader = { for: '/*', values: {} };
+      currentHeader = { for: null, values: {} };
       continue;
     }
 
     if (inHeadersSection) {
-      if (line.startsWith('for =')) {
-        currentHeader.for = line.match(/"([^"]+)"/)[1];
-      } else if (line.startsWith('[headers.values]')) {
-        // Start of values section
-      } else if (line.includes('=')) {
+      if (line.startsWith('for')) {
+        const match = line.match(/for\s*=\s*"([^"]+)"/);
+        if (match) {
+          currentHeader.for = match[1];
+        } else {
+          console.error(`❌ Invalid 'for' assignment: ${line}`);
+          process.exit(1);
+        }
+      } else if (line === '[headers.values]') {
+        if (!currentHeader.for) {
+          console.error('❌ [headers.values] found without a valid for= assignment');
+          process.exit(1);
+        }
+      } else if (line.includes('=') && !line.startsWith('[')) {
         const [key, ...valueParts] = line.split('=');
         const value = valueParts.join('=').trim().replace(/"/g, '');
-        if (currentHeader) {
+        if (currentHeader && line !== '[headers.values]') {
           currentHeader.values[key.trim()] = value;
         }
-      } else if (line === '' || line.startsWith('[[')) {
-        // End of current header section
+      } else if (line.startsWith('[[') || line.startsWith('[')) {
         if (currentHeader && Object.keys(currentHeader.values).length > 0) {
+          if (!currentHeader.for) {
+            console.error('❌ Header section without valid for= assignment');
+            process.exit(1);
+          }
           headersSection.push(currentHeader);
         }
-        if (line.startsWith('[[')) {
-          currentHeader = { for: '/*', values: {} };
+        if (line === '[[headers]]') {
+          inHeadersSection = true;
+          currentHeader = { for: null, values: {} };
         } else {
           inHeadersSection = false;
           currentHeader = null;
@@ -74,20 +96,33 @@ function parseNetlifyToml(content) {
   }
 
   if (currentHeader && Object.keys(currentHeader.values).length > 0) {
+    if (!currentHeader.for) {
+      console.error('❌ Header section without valid for= assignment');
+      process.exit(1);
+    }
     headersSection.push(currentHeader);
   }
 
   return headersSection;
 }
 
+exports.parseNetlifyToml = parseNetlifyToml;
+
 function validateCSP(cspValue) {
-  const directives = cspValue.split(';').map(d => d.trim());
+  const directives = cspValue.split(';').map(d => d.trim()).filter(d => d.length > 0);
   const presentDirectives = {};
+  const directiveOrder = [];
 
   directives.forEach(directive => {
-    const parts = directive.split(' ');
+    const parts = directive.split(/\s+/).filter(p => p.length > 0);
     if (parts.length > 0) {
-      presentDirectives[parts[0]] = parts.slice(1).join(' ');
+      const directiveName = parts[0];
+      if (presentDirectives[directiveName]) {
+        console.error(`❌ Duplicate CSP directive: ${directiveName}`);
+        process.exit(1);
+      }
+      presentDirectives[directiveName] = parts.slice(1);
+      directiveOrder.push(directiveName);
     }
   });
 
@@ -98,21 +133,37 @@ function validateCSP(cspValue) {
   const missingSources = [];
   for (const [directive, requiredSources] of Object.entries(CSP_REQUIRED_SOURCES)) {
     if (presentDirectives[directive]) {
+      const presentSources = presentDirectives[directive];
       for (const source of requiredSources) {
-        if (!presentDirectives[directive].includes(source)) {
+        if (!presentSources.includes(source)) {
           missingSources.push(`${directive}: ${source}`);
         }
       }
     }
   }
 
+  let securityViolations = [];
+  for (const [directive, allowedValues] of Object.entries(CSP_SECURITY_RESTRICTIONS)) {
+    if (presentDirectives[directive]) {
+      const presentValues = presentDirectives[directive];
+      for (const value of presentValues) {
+        if (!allowedValues.includes(value)) {
+          securityViolations.push(`${directive} contains insecure value: ${value}`);
+        }
+      }
+    }
+  }
+
   return {
-    valid: missing.length === 0 && missingSources.length === 0,
+    valid: missing.length === 0 && missingSources.length === 0 && securityViolations.length === 0,
     missing,
     missingSources,
-    present: Object.keys(presentDirectives),
+    securityViolations,
+    present: directiveOrder,
   };
 }
+
+exports.validateCSP = validateCSP;
 
 function main() {
   console.log('Validating security headers in netlify.toml...\n');
@@ -136,6 +187,7 @@ function main() {
 
   if (!catchAllHeader) {
     console.error('❌ No catch-all header (for = "/*") found');
+    console.error('Available scopes:', headers.map(h => h.for).join(', '));
     process.exit(1);
   }
 
@@ -166,6 +218,7 @@ function main() {
 
     if (cspValidation.valid) {
       console.log('✅ All required CSP directives and sources present');
+      console.log('✅ Security restrictions enforced');
     } else {
       if (cspValidation.missing.length > 0) {
         console.error('❌ Missing CSP directives:', cspValidation.missing.join(', '));
@@ -173,6 +226,10 @@ function main() {
       }
       if (cspValidation.missingSources.length > 0) {
         console.error('❌ Missing CSP sources:', cspValidation.missingSources.join(', '));
+        hasErrors = true;
+      }
+      if (cspValidation.securityViolations.length > 0) {
+        console.error('❌ Security violations:', cspValidation.securityViolations.join(', '));
         hasErrors = true;
       }
     }
