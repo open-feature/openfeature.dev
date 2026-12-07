@@ -21,6 +21,7 @@ const CSP_REQUIRED_DIRECTIVES = [
   'script-src',
   'style-src',
   'img-src',
+  'font-src',
   'connect-src',
   'frame-src',
   'frame-ancestors',
@@ -116,7 +117,7 @@ function validateCSP(cspValue) {
   directives.forEach(directive => {
     const parts = directive.split(/\s+/).filter(p => p.length > 0);
     if (parts.length > 0) {
-      const directiveName = parts[0];
+      const directiveName = parts[0].toLowerCase();
       if (presentDirectives[directiveName]) {
         console.error(`❌ Duplicate CSP directive: ${directiveName}`);
         process.exit(1);
