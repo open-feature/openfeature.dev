@@ -94,6 +94,11 @@ const themeConfig: ThemeCommonConfig & AlgoliaThemeConfig = {
     ],
   },
   // announcements can go here
+  announcementBar: {
+    id: 'mobile-sdks-26',
+    content:
+      '📱 Know Kotlin, Swift or Flutter? Help shape the OpenFeature mobile SDKs · <b><a href="/blog/kubecon-na-2026-and-whats-next-for-mobile">Find out how</a></b>',
+  },
   // announcementBar: {
   //   id: 'announcing-kubecon-na-26',
   //   content:
