@@ -1,84 +1,46 @@
 {
   "lockfile_version": "1",
   "packages": {
-    "nodejs@20.19.3": {
-      "last_modified": "2025-07-02T16:07:57Z",
-      "plugin_version": "0.0.2",
-      "resolved": "github:NixOS/nixpkgs/b32441ec0fae600e647cf4e6d6c245286a583106#nodejs_20",
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-11-01T00:57:29Z",
+      "resolved": "github:NixOS/nixpkgs/d357a2b54f0b6dc4aeb4e993190a52cf151b6f24?lastModified=1793494649&narHash=sha256-Thn0OE71NF80ZfOMGCgJvKtbCcnnz0fToT%2Fqsvb%2FGtc%3D"
+    },
+    "nodejs@24.22.3": {
+      "last_modified": "2026-11-28T20:25:06Z",
+      "plugin_version": "0.0.6",
+      "resolved": "github:NixOS/nixpkgs/9de57ddbd4f8f6001f08020a2db0187e2e499888#nodejs",
       "source": "devbox-search",
-      "version": "20.19.3",
+      "version": "24.22.3",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/4d5aarzc4ca3q50qsfxfvzkld0mpjz2k-nodejs-20.19.3",
+              "path": "/nix/store/asklr1x3aywnyrkmn8s28a6yq4qa81r6-nodejs-24.22.3",
               "default": true
-            },
-            {
-              "name": "dev",
-              "path": "/nix/store/qhjd37c32rbnb6nsfmy8n87llh72gawp-nodejs-20.19.3-dev"
-            },
-            {
-              "name": "libv8",
-              "path": "/nix/store/170agaygpqbm850b7qwz3043jszk67yq-nodejs-20.19.3-libv8"
             }
           ],
-          "store_path": "/nix/store/4d5aarzc4ca3q50qsfxfvzkld0mpjz2k-nodejs-20.19.3"
+          "store_path": "/nix/store/asklr1x3aywnyrkmn8s28a6yq4qa81r6-nodejs-24.22.3"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/aahc92wlrxr7dmd1iwpalril5sb3grl7-nodejs-20.19.3",
+              "path": "/nix/store/8prd4qbj9hrbj4zp0afyz5w6kdjrf3fn-nodejs-24.22.3",
               "default": true
-            },
-            {
-              "name": "libv8",
-              "path": "/nix/store/5xpzv5pxvn35qcgbzp3mb61dxi0d91hf-nodejs-20.19.3-libv8"
-            },
-            {
-              "name": "dev",
-              "path": "/nix/store/byimaa00vwir5aalag6ajx8s7agy0qr4-nodejs-20.19.3-dev"
             }
           ],
-          "store_path": "/nix/store/aahc92wlrxr7dmd1iwpalril5sb3grl7-nodejs-20.19.3"
-        },
-        "x86_64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/ilyq85w4z89cp8461svlyizzm3inx4r8-nodejs-20.19.3",
-              "default": true
-            },
-            {
-              "name": "dev",
-              "path": "/nix/store/sy3k1i7vd7ks5k2lqkjbhpjcqpmj3841-nodejs-20.19.3-dev"
-            },
-            {
-              "name": "libv8",
-              "path": "/nix/store/fhglk1446b46zwfm7821q639w2i20v5k-nodejs-20.19.3-libv8"
-            }
-          ],
-          "store_path": "/nix/store/ilyq85w4z89cp8461svlyizzm3inx4r8-nodejs-20.19.3"
+          "store_path": "/nix/store/8prd4qbj9hrbj4zp0afyz5w6kdjrf3fn-nodejs-24.22.3"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/g6lyzm0jm9v5bxxxsk8w27wn5zzh6lh4-nodejs-20.19.3",
+              "path": "/nix/store/b71pp6v8i9v6cjv6d3qnhbsb29p73bcz-nodejs-24.22.3",
               "default": true
-            },
-            {
-              "name": "libv8",
-              "path": "/nix/store/rp98xza0p2znvm3diydvwn6yxdixm4m6-nodejs-20.19.3-libv8"
-            },
-            {
-              "name": "dev",
-              "path": "/nix/store/plnfimg0ws49vrqyx0ppl9xmfaa2s0g0-nodejs-20.19.3-dev"
             }
           ],
-          "store_path": "/nix/store/g6lyzm0jm9v5bxxxsk8w27wn5zzh6lh4-nodejs-20.19.3"
+          "store_path": "/nix/store/b71pp6v8i9v6cjv6d3qnhbsb29p73bcz-nodejs-24.22.3"
         }
       }
     }

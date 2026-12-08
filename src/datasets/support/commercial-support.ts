@@ -2,11 +2,13 @@ import type { ComponentType, SVGProps } from 'react';
 
 import KameleoonSvg from '@site/static/img/vendors/kameleoon.svg';
 import DevCycleSvg from '@site/static/img/vendors/devcycle.svg';
+import FeatureflipSvg from '@site/static/img/vendors/featureflip.svg';
 import FliptSvg from '@site/static/img/vendors/flipt.svg';
 import FlagsmithSvg from '@site/static/img/vendors/flagsmith.svg';
 import HarnessSvg from '@site/static/img/vendors/harness.svg';
 import LaunchDarklySvg from '@site/static/img/vendors/launchdarkly.svg';
 import TgglSvg from '@site/static/img/vendors/tggl.svg';
+import UnleashSvg from '@site/static/img/vendors/unleash.svg';
 import GoffSvg from '@site/static/img/vendors/gofeatureflag.svg';
 import ConfigCatSvg from '@site/static/img/vendors/configcat.svg';
 import VwoSvg from '@site/static/img/vendors/vwo.svg';
@@ -36,6 +38,11 @@ export const CommercialSupportList: CommercialSupportType[] = [
     name: 'DevCycle',
     href: 'https://docs.devcycle.com/integrations/openfeature',
     svg: DevCycleSvg,
+  },
+  {
+    name: 'Featureflip',
+    href: 'https://featureflip.io/docs/integrations/openfeature/',
+    svg: FeatureflipSvg,
   },
   {
     name: 'Flagsmith',
@@ -71,6 +78,11 @@ export const CommercialSupportList: CommercialSupportType[] = [
     name: 'Tggl',
     href: 'https://tggl.io/developers/sdks/open-feature',
     svg: TgglSvg,
+  },
+  {
+    name: 'Unleash',
+    href: 'https://docs.getunleash.io/sdks/openfeature',
+    svg: UnleashSvg,
   },
   {
     name: 'VWO',

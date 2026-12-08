@@ -9,6 +9,7 @@ import remarkGfm from 'remark-gfm';
 import tailwindcss from 'tailwindcss';
 
 import { processSdkReadmes, processOtherTechnologies } from './scripts/process-sdk-readmes';
+import rehypeLlmsCleanup, { remarkLlmsIndexLinks } from './scripts/rehype-llms-cleanup';
 
 const presetClassicOptions: PresetClassicOptions = {
   docs: {
@@ -94,10 +95,15 @@ const themeConfig: ThemeCommonConfig & AlgoliaThemeConfig = {
   },
   // announcements can go here
   announcementBar: {
-    id: 'announcing-kubecon-na-25',
+    id: 'mobile-sdks-26',
     content:
-      'Check out our <a href="/blog/kubecon-na-2025-recap">KubeCon NA \'25 recap, and our new training course!</a>',
+      '📱 Know Kotlin, Swift or Flutter? Help shape the OpenFeature mobile SDKs · <b><a href="/blog/kubecon-na-2026-and-whats-next-for-mobile">Find out how</a></b>',
   },
+  // announcementBar: {
+  //   id: 'announcing-kubecon-na-26',
+  //   content:
+  //     '🎉️ Meet us in Salt Lake City for KubeCon + CloudNativeCon North America · Nov 9-12 · <b><a target="_blank" href="https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/register/?utm_source=openfeature&utm_medium=ribbon-banner&utm_campaign=KubeCon-CloudNativeCon-NA-2026&utm_content=hero">Register Today!</a></b> 🥳️',
+  // },
   footer: {
     style: 'dark',
     links: [
@@ -206,7 +212,6 @@ const config: Config = {
   url: 'https://openfeature.dev',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -310,6 +315,66 @@ const config: Config = {
     ],
   ],
   plugins: [
+    [
+      '@signalwire/docusaurus-plugin-llms-txt',
+      {
+        siteDescription:
+          'OpenFeature is an open specification that provides a vendor-agnostic, community-driven API for feature flagging.',
+        depth: 1,
+        includeOrder: ['/docs/**', '/specification/**'],
+        optionalLinks: [
+          {
+            title: 'flagd',
+            url: 'https://flagd.dev/',
+            description: 'OpenFeature-compliant feature flag evaluation engine',
+          },
+          { title: 'OpenFeature on GitHub', url: 'https://github.com/open-feature' },
+        ],
+        content: {
+          enableLlmsFullTxt: true,
+          includePages: true,
+          // Route rule contentSelectors aren't applied by the plugin, so the ecosystem list selector is global.
+          // The rest are the plugin defaults.
+          contentSelectors: [
+            '.llms-ecosystem',
+            '.theme-doc-markdown',
+            'main .container .col',
+            'main .theme-doc-wrapper',
+            'article',
+            'main .container',
+            'main',
+          ],
+          relativePaths: false,
+          excludeRoutes: [
+            '/',
+            '/search',
+            '/support-training',
+            '/community/**',
+            '/docs/reference/contributing',
+            '/docs/category/**',
+            '/specification/category/**',
+          ],
+          beforeDefaultRehypePlugins: [rehypeLlmsCleanup],
+          remarkPlugins: [remarkLlmsIndexLinks],
+          routeRules: [
+            {
+              route: '/docs/**',
+              categoryName: 'Documentation',
+              depth: 3,
+              includeOrder: [
+                '/docs/reference/intro',
+                '/docs/tutorials/**',
+                '/docs/reference/concepts/**',
+                '/docs/reference/sdks/**',
+                '/docs/reference/other-technologies/**',
+              ],
+            },
+            { route: '/specification/**', categoryName: 'Specification' },
+            { route: '/ecosystem', categoryName: 'Ecosystem' },
+          ],
+        },
+      },
+    ],
     async function tailwind() {
       return {
         name: 'docusaurus-tailwindcss',
@@ -400,6 +465,7 @@ const config: Config = {
   themeConfig,
   markdown: {
     mermaid: true,
+    hooks: { onBrokenMarkdownLinks: 'warn' },
   },
   themes: ['@docusaurus/theme-mermaid', 'docusaurus-theme-redoc'],
 };

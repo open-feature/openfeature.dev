@@ -4,8 +4,8 @@
     "path": "/docs/reference/sdks/server/java",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/java-sdk/releases/tag/v1.19.2",
-      "version": "1.19.2",
+      "href": "https://github.com/open-feature/java-sdk/releases/tag/v1.23.0",
+      "version": "1.23.0",
       "stable": true
     },
     "spec": {
@@ -64,8 +64,8 @@
     "path": "/docs/reference/sdks/server/javascript",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/js-sdk/releases/tag/server-sdk-v1.20.1",
-      "version": "1.20.1",
+      "href": "https://github.com/open-feature/js-sdk/releases/tag/server-sdk-v1.23.0",
+      "version": "1.23.0",
       "stable": true
     },
     "spec": {
@@ -124,8 +124,8 @@
     "path": "/docs/reference/sdks/server/dotnet",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/dotnet-sdk/releases/tag/v2.11.0",
-      "version": "2.11.0",
+      "href": "https://github.com/open-feature/dotnet-sdk/releases/tag/v2.14.2",
+      "version": "2.14.2",
       "stable": true
     },
     "spec": {
@@ -184,8 +184,8 @@
     "path": "/docs/reference/sdks/server/go",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/go-sdk/releases/tag/v1.17.0",
-      "version": "1.17.0",
+      "href": "https://github.com/open-feature/go-sdk/releases/tag/v1.20.1",
+      "version": "1.20.1",
       "stable": true
     },
     "spec": {
@@ -244,8 +244,8 @@
     "path": "/docs/reference/sdks/server/python",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/python-sdk/releases/tag/v0.8.4",
-      "version": "0.8.4",
+      "href": "https://github.com/open-feature/python-sdk/releases/tag/v0.11.0",
+      "version": "0.11.0",
       "stable": false
     },
     "spec": {
@@ -278,8 +278,8 @@
         "path": "/docs/reference/sdks/server/python#eventing"
       },
       "Tracking": {
-        "status": "❓",
-        "path": "/docs/reference/sdks/server/python"
+        "status": "✅",
+        "path": "/docs/reference/sdks/server/python#tracking"
       },
       "Transaction Context Propagation": {
         "status": "✅",
@@ -304,8 +304,8 @@
     "path": "/docs/reference/sdks/server/php",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/php-sdk/releases/tag/2.1.1",
-      "version": "2.1.1",
+      "href": "https://github.com/open-feature/php-sdk/releases/tag/2.4.0",
+      "version": "2.4.0",
       "stable": true
     },
     "spec": {
@@ -364,8 +364,8 @@
     "path": "/docs/reference/sdks/client/web",
     "category": "Client",
     "release": {
-      "href": "https://github.com/open-feature/js-sdk/releases/tag/web-sdk-v1.7.2",
-      "version": "1.7.2",
+      "href": "https://github.com/open-feature/js-sdk/releases/tag/web-sdk-v1.10.0",
+      "version": "1.10.0",
       "stable": true
     },
     "spec": {
@@ -420,8 +420,8 @@
     "path": "/docs/reference/sdks/client/kotlin",
     "category": "Client",
     "release": {
-      "href": "https://github.com/open-feature/kotlin-sdk/releases/tag/v0.7.0",
-      "version": "0.7.0",
+      "href": "https://github.com/open-feature/kotlin-sdk/releases/tag/v0.9.0",
+      "version": "0.9.0",
       "stable": false
     },
     "spec": {
@@ -442,12 +442,12 @@
         "path": "/docs/reference/sdks/client/kotlin#hooks"
       },
       "Logging": {
-        "status": "❌",
+        "status": "✅",
         "path": "/docs/reference/sdks/client/kotlin#logging"
       },
       "Domains": {
-        "status": "❌",
-        "path": "/docs/reference/sdks/client/kotlin#named-clients"
+        "status": "⚠️",
+        "path": "/docs/reference/sdks/client/kotlin#domains"
       },
       "Eventing": {
         "status": "✅",
@@ -462,12 +462,12 @@
         "path": "/docs/reference/sdks/client/kotlin#shutdown"
       },
       "Extending": {
-        "status": "⚠️",
+        "status": "✅",
         "path": "/docs/reference/sdks/client/kotlin#extending"
       },
       "Multi-Provider": {
-        "status": "❓",
-        "path": "/docs/reference/sdks/client/kotlin"
+        "status": "✅",
+        "path": "/docs/reference/sdks/client/kotlin#multi-provider"
       }
     }
   },
@@ -476,8 +476,8 @@
     "path": "/docs/reference/sdks/client/swift",
     "category": "Client",
     "release": {
-      "href": "https://github.com/open-feature/swift-sdk/releases/tag/0.5.0",
-      "version": "0.5.0",
+      "href": "https://github.com/open-feature/swift-sdk/releases/tag/0.7.1",
+      "version": "0.7.1",
       "stable": false
     },
     "spec": {
@@ -498,12 +498,12 @@
         "path": "/docs/reference/sdks/client/swift#hooks"
       },
       "Logging": {
-        "status": "❌",
+        "status": "✅",
         "path": "/docs/reference/sdks/client/swift#logging"
       },
       "Domains": {
-        "status": "❓",
-        "path": "/docs/reference/sdks/client/swift"
+        "status": "❌",
+        "path": "/docs/reference/sdks/client/swift#domains"
       },
       "Eventing": {
         "status": "✅",
@@ -514,7 +514,7 @@
         "path": "/docs/reference/sdks/client/swift#tracking"
       },
       "Shutdown": {
-        "status": "❌",
+        "status": "✅",
         "path": "/docs/reference/sdks/client/swift#shutdown"
       },
       "Extending": {
@@ -532,13 +532,13 @@
     "path": "/docs/reference/sdks/server/ruby",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/ruby-sdk/releases/tag/v0.4.1",
-      "version": "0.4.1",
+      "href": "https://github.com/open-feature/ruby-sdk/releases/tag/v0.8.1",
+      "version": "0.8.1",
       "stable": false
     },
     "spec": {
-      "href": "https://github.com/open-feature/spec/releases/tag/v0.8.0",
-      "version": "0.8.0"
+      "href": "https://github.com/open-feature/spec/releases/tag/v0.9.0",
+      "version": "0.9.0"
     },
     "features": {
       "Providers": {
@@ -550,11 +550,11 @@
         "path": "/docs/reference/sdks/server/ruby#targeting"
       },
       "Hooks": {
-        "status": "⚠️",
+        "status": "✅",
         "path": "/docs/reference/sdks/server/ruby#hooks"
       },
       "Logging": {
-        "status": "❌",
+        "status": "✅",
         "path": "/docs/reference/sdks/server/ruby#logging"
       },
       "Domains": {
@@ -562,23 +562,23 @@
         "path": "/docs/reference/sdks/server/ruby#domains"
       },
       "Eventing": {
-        "status": "❌",
+        "status": "✅",
         "path": "/docs/reference/sdks/server/ruby#eventing"
       },
       "Tracking": {
-        "status": "❓",
-        "path": "/docs/reference/sdks/server/ruby"
+        "status": "✅",
+        "path": "/docs/reference/sdks/server/ruby#tracking"
       },
       "Transaction Context Propagation": {
-        "status": "❌",
+        "status": "✅",
         "path": "/docs/reference/sdks/server/ruby#transaction-context-propagation"
       },
       "Shutdown": {
-        "status": "⚠️",
+        "status": "✅",
         "path": "/docs/reference/sdks/server/ruby#shutdown"
       },
       "Extending": {
-        "status": "⚠️",
+        "status": "✅",
         "path": "/docs/reference/sdks/server/ruby#extending"
       },
       "Multi-Provider": {
@@ -592,8 +592,8 @@
     "path": "/docs/reference/sdks/server/dart",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/dart-server-sdk/releases/tag/v0.0.15",
-      "version": "0.0.15",
+      "href": "https://github.com/open-feature/dart-sdk/releases/tag/v0.1.0",
+      "version": "0.1.0",
       "stable": false
     },
     "spec": {
@@ -626,8 +626,8 @@
         "path": "/docs/reference/sdks/server/dart#eventing"
       },
       "Tracking": {
-        "status": "❓",
-        "path": "/docs/reference/sdks/server/dart"
+        "status": "✅",
+        "path": "/docs/reference/sdks/server/dart#tracking"
       },
       "Transaction Context Propagation": {
         "status": "✅",
@@ -642,8 +642,8 @@
         "path": "/docs/reference/sdks/server/dart#extending"
       },
       "Multi-Provider": {
-        "status": "❓",
-        "path": "/docs/reference/sdks/server/dart"
+        "status": "⚠️",
+        "path": "/docs/reference/sdks/server/dart#multi-provider-experimental"
       }
     }
   },
@@ -652,8 +652,8 @@
     "path": "/docs/reference/sdks/server/rust",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/rust-sdk/releases/tag/open-feature-v0.2.7",
-      "version": "0.2.7",
+      "href": "https://github.com/open-feature/rust-sdk/releases/tag/open-feature-v0.3.0",
+      "version": "0.3.0",
       "stable": false
     },
     "spec": {
@@ -704,6 +704,66 @@
       "Multi-Provider": {
         "status": "❓",
         "path": "/docs/reference/sdks/server/rust"
+      }
+    }
+  },
+  {
+    "name": "C++",
+    "path": "/docs/reference/sdks/server/cpp",
+    "category": "Server",
+    "release": {
+      "href": "https://github.com/open-feature/cpp-sdk/releases/tag/v0.0.1",
+      "version": "0.0.1",
+      "stable": false
+    },
+    "spec": {
+      "href": "https://github.com/open-feature/spec/releases/tag/v0.2.0",
+      "version": "0.2.0"
+    },
+    "features": {
+      "Providers": {
+        "status": "⚠️",
+        "path": "/docs/reference/sdks/server/cpp#providers"
+      },
+      "Targeting": {
+        "status": "✅",
+        "path": "/docs/reference/sdks/server/cpp#targeting"
+      },
+      "Hooks": {
+        "status": "❌",
+        "path": "/docs/reference/sdks/server/cpp#hooks"
+      },
+      "Logging": {
+        "status": "❌",
+        "path": "/docs/reference/sdks/server/cpp#logging"
+      },
+      "Domains": {
+        "status": "✅",
+        "path": "/docs/reference/sdks/server/cpp#domains"
+      },
+      "Eventing": {
+        "status": "❌",
+        "path": "/docs/reference/sdks/server/cpp#eventing"
+      },
+      "Tracking": {
+        "status": "❌",
+        "path": "/docs/reference/sdks/server/cpp#tracking"
+      },
+      "Transaction Context Propagation": {
+        "status": "❌",
+        "path": "/docs/reference/sdks/server/cpp#transaction-context-propagation"
+      },
+      "Shutdown": {
+        "status": "✅",
+        "path": "/docs/reference/sdks/server/cpp#shutdown"
+      },
+      "Extending": {
+        "status": "✅",
+        "path": "/docs/reference/sdks/server/cpp#extending"
+      },
+      "Multi-Provider": {
+        "status": "❓",
+        "path": "/docs/reference/sdks/server/cpp"
       }
     }
   }

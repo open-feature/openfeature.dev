@@ -36,6 +36,12 @@ export const Flagsmith: Provider = {
       category: ['Server'],
     },
     {
+      technology: 'Kotlin',
+      vendorOfficial: true,
+      href: 'https://github.com/Flagsmith/flagsmith-openfeature-provider-kotlin',
+      category: ['Client'],
+    },
+    {
       technology: 'PHP',
       vendorOfficial: true,
       href: 'https://github.com/open-feature/php-sdk-contrib/tree/main/providers/Flagsmith',
@@ -58,6 +64,12 @@ export const Flagsmith: Provider = {
       vendorOfficial: true,
       href: 'https://github.com/open-feature/rust-sdk-contrib/tree/main/crates/flagsmith',
       category: ['Server'],
+    },
+    {
+      technology: 'Swift',
+      vendorOfficial: true,
+      href: 'https://github.com/Flagsmith/flagsmith-openfeature-swift-provider',
+      category: ['Client'],
     },
   ],
 };
