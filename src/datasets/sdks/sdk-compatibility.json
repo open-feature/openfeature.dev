@@ -184,8 +184,8 @@
     "path": "/docs/reference/sdks/server/go",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/go-sdk/releases/tag/v1.20.0",
-      "version": "1.20.0",
+      "href": "https://github.com/open-feature/go-sdk/releases/tag/v1.20.1",
+      "version": "1.20.1",
       "stable": true
     },
     "spec": {
@@ -244,8 +244,8 @@
     "path": "/docs/reference/sdks/server/python",
     "category": "Server",
     "release": {
-      "href": "https://github.com/open-feature/python-sdk/releases/tag/v0.10.0",
-      "version": "0.10.0",
+      "href": "https://github.com/open-feature/python-sdk/releases/tag/v0.11.0",
+      "version": "0.11.0",
       "stable": false
     },
     "spec": {
@@ -476,8 +476,8 @@
     "path": "/docs/reference/sdks/client/swift",
     "category": "Client",
     "release": {
-      "href": "https://github.com/open-feature/swift-sdk/releases/tag/0.7.0",
-      "version": "0.7.0",
+      "href": "https://github.com/open-feature/swift-sdk/releases/tag/0.7.1",
+      "version": "0.7.1",
       "stable": false
     },
     "spec": {
