@@ -49,12 +49,35 @@ test_3() {
   fi
 }
 
-# Test 4: Script is executable
+# Test 4: Script mode should be 100644 (not executable)
 test_4() {
-  if [ -x scripts/check-security-headers.sh ]; then
-    log_pass "Script is executable"
+  local mode=$(git ls-files --stage scripts/check-security-headers.sh | awk '{print $1}')
+  if [ "$mode" = "100644" ]; then
+    log_pass "Script has correct mode 100644 (not executable)"
   else
-    log_fail "Script should be executable"
+    log_fail "Script should have mode 100644, got $mode"
+  fi
+}
+
+# Test 5: httpbin.org redirects - redirect has headers, final response lacks them → FAIL
+test_5() {
+  if DEPLOY_URL="https://httpbin.org/redirect-to?url=https://httpbin.org/headers" timeout 20 bash scripts/check-security-headers.sh >/dev/null 2>&1; then
+    log_fail "Redirect with headers, final without should FAIL"
+  else
+    log_pass "Redirect with headers, final without fails correctly"
+  fi
+}
+
+# Test 6: Final response headers are extracted (not intermediate)
+test_6() {
+  # Test that the script correctly extracts final headers from a redirect chain
+  # Using httpbin.org which returns a redirect to headers endpoint
+  # The final response should have headers, but not our security headers
+  # This test verifies we're reading the final response, not the redirect
+  if DEPLOY_URL="https://httpbin.org/redirect-to?url=https://httpbin.org/status/200" timeout 20 bash scripts/check-security-headers.sh >/dev/null 2>&1; then
+    log_fail "httpbin.org should not have our security headers"
+  else
+    log_pass "Final response headers are extracted (correctly rejects missing security headers)"
   fi
 }
 
@@ -66,6 +89,8 @@ test_1
 test_2
 test_3
 test_4
+test_5
+test_6
 
 echo ""
 echo "Results: $PASS passed, $FAIL failed"

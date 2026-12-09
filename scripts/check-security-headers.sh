@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Validate security headers on deployed site
-# Usage: DEPLOY_URL=https://site.com scripts/check-security-headers.sh
+# Usage: DEPLOY_URL=https://site.com bash scripts/check-security-headers.sh
 
 set -euo pipefail
 
@@ -29,7 +29,7 @@ log_warning() {
 
 if [ -z "$DEPLOY_URL" ]; then
   log_error "DEPLOY_URL environment variable not set"
-  log_error "Usage: DEPLOY_URL=https://site.com $0"
+  log_error "Usage: DEPLOY_URL=https://site.com bash scripts/check-security-headers.sh"
   exit 1
 fi
 
@@ -45,7 +45,12 @@ check_headers() {
 
     if response=$(curl -s -I --max-time 30 --connect-timeout 10 -L "$url" 2>&1); then
       echo "Response received successfully"
-      echo "$response"
+
+      # Extract only the final HTTP response headers (after last HTTP status line)
+      # curl -I -L returns header blocks for each redirect
+      local final_headers=$(echo "$response" | awk '/^HTTP\// {block=""} {block=block $0 "\n"} END {print block}')
+
+      echo "$final_headers"
       return 0
     else
       log_warning "Failed to fetch headers (attempt $attempt/$MAX_RETRIES)"
