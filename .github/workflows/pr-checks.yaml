@@ -35,3 +35,21 @@ jobs:
 
       - name: Test
         run: make test
+
+  security-headers:
+    runs-on: ubuntu-latest
+    needs: build-lint
+    if: github.event_name == 'pull_request'
+    permissions:
+      pull-requests: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check security headers on Netlify preview
+        run: |
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          PREVIEW_URL="https://deploy-preview-${PR_NUMBER}--openfeature.netlify.app"
+          echo "Checking security headers on Netlify preview: $PREVIEW_URL"
+          DEPLOY_URL="$PREVIEW_URL" bash scripts/check-security-headers.sh

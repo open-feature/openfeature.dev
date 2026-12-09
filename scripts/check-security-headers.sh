@@ -92,70 +92,79 @@ check_header() {
 
 # Parse and validate CSP directives
 check_csp() {
-  if echo "$HEADERS" | grep -qi "Content-Security-Policy:"; then
-    local csp=$(echo "$HEADERS" | grep -i "Content-Security-Policy:" | head -1 | cut -d':' -f2- | tr -d '\r')
-    log_success "Content-Security-Policy present"
+  # Extract all CSP headers (browser enforces the most restrictive policy)
+  local csp_headers=$(echo "$HEADERS" | grep -i "Content-Security-Policy:" | cut -d':' -f2- | tr -d '\r')
 
-    # Split CSP into directives
-    declare -A directives
-    declare -A directive_sources
-
-    IFS=';' read -ra DIRECTIVE_PARTS <<< "$csp"
-    for part in "${DIRECTIVE_PARTS[@]}"; do
-      part=$(echo "$part" | xargs)
-      if [ -n "$part" ]; then
-        local directive_name=$(echo "$part" | awk '{print $1}')
-        local sources=$(echo "$part" | cut -d' ' -f2-)
-
-        # Check for duplicate directives (case-insensitive)
-        local directive_lower=$(echo "$directive_name" | tr '[:upper:]' '[:lower:]')
-        if [ -n "${directives[$directive_lower]+x}" ]; then
-          log_error "Duplicate CSP directive: $directive_name"
-          return 1
-        fi
-
-        directives[$directive_lower]=1
-        directive_sources[$directive_lower]="$sources"
-      fi
-    done
-
-    # Check for required directives
-    local required_directives=("default-src" "script-src" "style-src" "img-src" "font-src" "connect-src" "frame-src" "frame-ancestors")
-
-    for directive in "${required_directives[@]}"; do
-      if [ -n "${directives[$directive]+x}" ]; then
-        log_success "CSP contains directive: $directive"
-      else
-        log_error "CSP missing directive: $directive"
-        return 1
-      fi
-    done
-
-    # Check for dangerous patterns
-    if echo "$csp" | grep -qi "'unsafe-eval'"; then
-      log_error "CSP contains unsafe-eval"
-      return 1
-    fi
-
-    # Validate frame-ancestors is restricted to 'self'
-    local frame_ancestors_sources="${directive_sources[frame-ancestors]}"
-    if [[ "$frame_ancestors_sources" == *"*"* ]] || [[ "$frame_ancestors_sources" == *"none"* ]]; then
-      log_error "frame-ancestors must be restricted to 'self', got: $frame_ancestors_sources"
-      return 1
-    fi
-
-    # Warn about unsafe-inline but allow it for scripts and styles
-    if echo "${directive_sources[script-src]}" | grep -qi "'unsafe-inline'"; then
-      log_warning "CSP script-src contains unsafe-inline (needed for Google Analytics)"
-    fi
-
-    if echo "${directive_sources[style-src]}" | grep -qi "'unsafe-inline'"; then
-      log_warning "CSP style-src contains unsafe-inline (needed for Tailwind CSS)"
-    fi
-
-  else
+  if [ -z "$csp_headers" ]; then
     log_error "Content-Security-Policy header not found"
     return 1
+  fi
+
+  # If multiple CSP headers exist, warn and use the first (browser enforces intersection)
+  local csp_count=$(echo "$csp_headers" | wc -l)
+  if [ "$csp_count" -gt 1 ]; then
+    log_warning "Multiple CSP headers found ($csp_count). Browser enforces intersection of all policies."
+  fi
+
+  # Use the first CSP header for validation
+  local csp=$(echo "$csp_headers" | head -1)
+  log_success "Content-Security-Policy present"
+
+  # Split CSP into directives
+  declare -A directives
+  declare -A directive_sources
+
+  IFS=';' read -ra DIRECTIVE_PARTS <<< "$csp"
+  for part in "${DIRECTIVE_PARTS[@]}"; do
+    part=$(echo "$part" | xargs)
+    if [ -n "$part" ]; then
+      local directive_name=$(echo "$part" | awk '{print $1}')
+      local sources=$(echo "$part" | cut -d' ' -f2-)
+
+      # Check for duplicate directives (case-insensitive)
+      local directive_lower=$(echo "$directive_name" | tr '[:upper:]' '[:lower:]')
+      if [ -n "${directives[$directive_lower]+x}" ]; then
+        log_error "Duplicate CSP directive: $directive_name"
+        return 1
+      fi
+
+      directives[$directive_lower]=1
+      directive_sources[$directive_lower]="$sources"
+    fi
+  done
+
+  # Check for required directives
+  local required_directives=("default-src" "script-src" "style-src" "img-src" "font-src" "connect-src" "frame-src" "frame-ancestors")
+
+  for directive in "${required_directives[@]}"; do
+    if [ -n "${directives[$directive]+x}" ]; then
+      log_success "CSP contains directive: $directive"
+    else
+      log_error "CSP missing directive: $directive"
+      return 1
+    fi
+  done
+
+  # Check for dangerous patterns
+  if echo "$csp" | grep -qi "'unsafe-eval'"; then
+    log_error "CSP contains unsafe-eval"
+    return 1
+  fi
+
+  # Validate frame-ancestors is restricted to 'self'
+  local frame_ancestors_sources="${directive_sources[frame-ancestors]}"
+  if [[ "$frame_ancestors_sources" == *"*"* ]] || [[ "$frame_ancestors_sources" == *"none"* ]]; then
+    log_error "frame-ancestors must be restricted to 'self', got: $frame_ancestors_sources"
+    return 1
+  fi
+
+  # Warn about unsafe-inline but allow it for scripts and styles
+  if echo "${directive_sources[script-src]}" | grep -qi "'unsafe-inline'"; then
+    log_warning "CSP script-src contains unsafe-inline (needed for Google Analytics)"
+  fi
+
+  if echo "${directive_sources[style-src]}" | grep -qi "'unsafe-inline'"; then
+    log_warning "CSP style-src contains unsafe-inline (needed for Tailwind CSS)"
   fi
 }
 
