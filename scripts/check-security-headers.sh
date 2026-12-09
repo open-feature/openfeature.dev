@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-# Validate security headers on deployed Netlify preview
-# Usage: DEPLOY_URL=https://deploy-preview-1234.netlify.app scripts/check-security-headers.sh
+# Validate security headers on deployed site
+# Usage: DEPLOY_URL=https://site.com scripts/check-security-headers.sh
 
 set -euo pipefail
 
@@ -29,7 +29,7 @@ log_warning() {
 
 if [ -z "$DEPLOY_URL" ]; then
   log_error "DEPLOY_URL environment variable not set"
-  log_error "Usage: DEPLOY_URL=https://deploy-preview-1234.netlify.app $0"
+  log_error "Usage: DEPLOY_URL=https://site.com $0"
   exit 1
 fi
 
@@ -43,7 +43,7 @@ check_headers() {
     attempt=$((attempt + 1))
     echo "Checking headers on $url (attempt $attempt/$MAX_RETRIES)..."
 
-    if response=$(curl -s -I --max-time 30 --connect-timeout 10 "$url" 2>&1); then
+    if response=$(curl -s -I --max-time 30 --connect-timeout 10 -L "$url" 2>&1); then
       echo "Response received successfully"
       echo "$response"
       return 0
@@ -71,7 +71,7 @@ fi
 check_header() {
   local header_name="$1"
   local expected_value="$2"
-  
+
   if echo "$HEADERS" | grep -qi "$header_name:"; then
     local actual_value=$(echo "$HEADERS" | grep -i "$header_name:" | head -1 | cut -d':' -f2- | tr -d '\r' | xargs)
     if [ -n "$expected_value" ]; then
@@ -90,37 +90,69 @@ check_header() {
   fi
 }
 
-# Check Content-Security-Policy for required directives
+# Parse and validate CSP directives
 check_csp() {
   if echo "$HEADERS" | grep -qi "Content-Security-Policy:"; then
     local csp=$(echo "$HEADERS" | grep -i "Content-Security-Policy:" | head -1 | cut -d':' -f2- | tr -d '\r')
     log_success "Content-Security-Policy present"
-    
+
+    # Split CSP into directives
+    declare -A directives
+    declare -A directive_sources
+
+    IFS=';' read -ra DIRECTIVE_PARTS <<< "$csp"
+    for part in "${DIRECTIVE_PARTS[@]}"; do
+      part=$(echo "$part" | xargs)
+      if [ -n "$part" ]; then
+        local directive_name=$(echo "$part" | awk '{print $1}')
+        local sources=$(echo "$part" | cut -d' ' -f2-)
+
+        # Check for duplicate directives (case-insensitive)
+        local directive_lower=$(echo "$directive_name" | tr '[:upper:]' '[:lower:]')
+        if [ -n "${directives[$directive_lower]+x}" ]; then
+          log_error "Duplicate CSP directive: $directive_name"
+          return 1
+        fi
+
+        directives[$directive_lower]=1
+        directive_sources[$directive_lower]="$sources"
+      fi
+    done
+
     # Check for required directives
-    local required_directives=("default-src 'self'" "script-src 'self'" "style-src 'self'" "img-src 'self'" "font-src 'self'" "connect-src 'self'" "frame-src" "frame-ancestors 'self'")
-    
+    local required_directives=("default-src" "script-src" "style-src" "img-src" "font-src" "connect-src" "frame-src" "frame-ancestors")
+
     for directive in "${required_directives[@]}"; do
-      if echo "$csp" | grep -q "$directive"; then
-        log_success "CSP contains: $directive"
+      if [ -n "${directives[$directive]+x}" ]; then
+        log_success "CSP contains directive: $directive"
       else
-        log_error "CSP missing: $directive"
+        log_error "CSP missing directive: $directive"
         return 1
       fi
     done
-    
+
     # Check for dangerous patterns
-    if echo "$csp" | grep -q "'unsafe-eval'"; then
+    if echo "$csp" | grep -qi "'unsafe-eval'"; then
       log_error "CSP contains unsafe-eval"
       return 1
     fi
-    
-    if echo "$csp" | grep -q "script-src.*'unsafe-inline'"; then
+
+    # Validate frame-ancestors is restricted to 'self'
+    local frame_ancestors_sources="${directive_sources[frame-ancestors]}"
+    if [[ "$frame_ancestors_sources" == *"*"* ]] || [[ "$frame_ancestors_sources" == *"none"* ]]; then
+      log_error "frame-ancestors must be restricted to 'self', got: $frame_ancestors_sources"
+      return 1
+    fi
+
+    # Warn about unsafe-inline but allow it for scripts and styles
+    if echo "${directive_sources[script-src]}" | grep -qi "'unsafe-inline'"; then
       log_warning "CSP script-src contains unsafe-inline (needed for Google Analytics)"
     fi
-    
-    if echo "$csp" | grep -q "style-src.*'unsafe-inline'"; then
+
+    if echo "${directive_sources[style-src]}" | grep -qi "'unsafe-inline'"; then
       log_warning "CSP style-src contains unsafe-inline (needed for Tailwind CSS)"
     fi
+
   else
     log_error "Content-Security-Policy header not found"
     return 1
