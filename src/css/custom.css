@@ -279,7 +279,7 @@
   border: 0;
 }
 
-.mcp-install-summary {
+.agent-skills-install-summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -287,11 +287,11 @@
   list-style: none;
 }
 
-.mcp-install-summary::-webkit-details-marker {
+.agent-skills-install-summary::-webkit-details-marker {
   display: none;
 }
 
-.mcp-install-summary strong::before {
+.agent-skills-install-summary strong::before {
   content: '▶';
   display: inline-block;
   width: 1em;
@@ -299,7 +299,7 @@
   margin-right: 0.5em;
 }
 
-details[open] .mcp-install-summary strong::before {
+details[open] .agent-skills-install-summary strong::before {
   content: '▼';
 }
 
