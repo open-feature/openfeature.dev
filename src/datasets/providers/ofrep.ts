@@ -42,5 +42,35 @@ export const OFREP: Provider = {
       href: 'https://github.com/open-feature/java-sdk-contrib/tree/main/providers/ofrep',
       vendorOfficial: true,
     },
+    {
+      technology: 'Rust',
+      category: ['Server'],
+      href: 'https://github.com/open-feature/rust-sdk-contrib/tree/main/crates/ofrep',
+      vendorOfficial: true,
+    },
+    {
+      technology: 'PHP',
+      category: ['Server'],
+      href: 'https://github.com/open-feature/php-sdk-contrib/tree/main/providers/Ofrep',
+      vendorOfficial: true,
+    },
+    {
+      technology: 'Ruby',
+      category: ['Server'],
+      href: 'https://github.com/open-feature/ruby-sdk-contrib/tree/main/providers/openfeature-ofrep-provider',
+      vendorOfficial: true,
+    },
+    {
+      technology: 'Kotlin',
+      category: ['Client'],
+      href: 'https://github.com/open-feature/kotlin-sdk-contrib/tree/main/providers/ofrep',
+      vendorOfficial: true,
+    },
+    {
+      technology: 'Swift',
+      category: ['Client'],
+      href: 'https://github.com/open-feature/ofrep-swift-client-provider',
+      vendorOfficial: true,
+    },
   ],
 };
