@@ -1,0 +1,128 @@
+---
+title: OpenFeature Agent Skills
+sidebar_label: Agent Skills
+sidebar_position: 3
+id: agent-skills
+---
+
+<p align="center" class="github-badges">
+  <a href="https://github.com/open-feature/skills">
+    <img alt="work-in-progress" src="https://img.shields.io/badge/status-WIP-yellow" />
+  </a>
+</p>
+
+[OpenFeature Agent Skills](https://github.com/open-feature/skills) help AI coding agents know how to use OpenFeature correctly.
+They follow the open [Agent Skills](https://agentskills.io/specification) format, so they work with any agent that supports skills.
+
+## Why use them
+
+AI coding agents write plausible OpenFeature code that fails in quiet ways.
+The code compiles, the flags return their defaults, and nothing reports an error.
+Common examples:
+
+- Evaluating flags before the provider is ready, so every evaluation returns the default value.
+- Setting per-request [evaluation context](/docs/reference/concepts/evaluation-context) on the global API in a server SDK, which leaks one user's context into other requests.
+- Storing per-evaluation state on a shared [hook](/docs/reference/concepts/hooks) instance, which leaks state between concurrent evaluations.
+- Not shutting down the API on exit, so providers never flush queued tracking events and telemetry.
+
+The skills teach agents what the OpenFeature specification requires and the practices the project recommends.
+For API details, they send agents to the current SDK docs on this site, so the guidance stays accurate as the SDKs change.
+Install them in any project where an agent writes or reviews code that uses an OpenFeature SDK.
+They're vendor-neutral and work with any [provider](/docs/reference/concepts/provider).
+
+They aren't meant for managing flags in a feature flag management system, configuring a specific vendor's provider, or authoring a provider.
+For vendor-specific setup, look for a skill from your provider; the OpenFeature skills hand off to it.
+
+In evals across 50 tasks in 10 languages, the skills raised the pass rate from ~65% to ~98% on Claude Sonnet and from ~50% to ~96% on Claude Haiku.
+The [skills repository](https://github.com/open-feature/skills/blob/main/CONTRIBUTING.md#eval-evidence) describes how the evals run.
+
+## Available skills
+
+Install the core `openfeature` skill, which covers the concepts every SDK shares, and the skill for each SDK you use:
+
+- `openfeature-dart` (Dart and Flutter)
+- `openfeature-dotnet`
+- `openfeature-go`
+- `openfeature-java`
+- `openfeature-js` (Node.js, Web, and React)
+- `openfeature-kotlin`
+- `openfeature-python`
+- `openfeature-ruby`
+- `openfeature-swift`
+
+For an SDK without its own skill, the core skill still covers the concepts.
+
+## Installation
+
+The examples below use `openfeature-js`; swap in the skill for your SDK.
+
+### Any agent
+
+[skills.sh](https://skills.sh) installs skills into most agents.
+Run it without options to pick your agents and skills when prompted:
+
+```bash
+npx skills add https://github.com/open-feature/skills
+```
+
+Add `-a <agent>` and `--skill <name>` to skip the prompts, as in the OpenCode example below.
+
+You can also copy the skill folders from [`skills/`](https://github.com/open-feature/skills/tree/main/skills) into the directory your agent loads skills from.
+
+Some agents also have their own install commands.
+
+### Claude Code
+
+Add the marketplace, then install the skills:
+
+```bash
+/plugin marketplace add open-feature/skills
+/plugin install openfeature@openfeature-skills
+/plugin install openfeature-js@openfeature-skills
+```
+
+### Codex
+
+In a Codex session, install each skill with the built-in skill installer, then restart Codex:
+
+```text
+$skill-installer install https://github.com/open-feature/skills/tree/main/skills/openfeature
+$skill-installer install https://github.com/open-feature/skills/tree/main/skills/openfeature-js
+```
+
+### Antigravity CLI
+
+Use skills.sh:
+
+```bash
+npx skills add https://github.com/open-feature/skills \
+  -a antigravity --skill openfeature --skill openfeature-js
+```
+
+### Pi
+
+Install the repository as a Pi package, which adds all the skills.
+Add `-l` to install it for the current project only:
+
+```bash
+pi install git:github.com/open-feature/skills
+```
+
+### OpenCode
+
+OpenCode has no install command of its own; use skills.sh, which installs into the `.agents/skills/` directory OpenCode loads:
+
+```bash
+npx skills add https://github.com/open-feature/skills \
+  -a opencode --skill openfeature --skill openfeature-js
+```
+
+## Skills and the MCP server
+
+The skills replace the SDK installation guidance from the [OpenFeature MCP server](/docs/reference/other-technologies/mcp).
+They cover the whole integration, not only installation, and need no server running alongside the agent.
+The MCP server is still useful for evaluating flags from your agent through [OFREP](/docs/reference/other-technologies/ofrep).
+
+## Feedback
+
+If a skill gives an agent wrong or missing guidance, [open an issue](https://github.com/open-feature/skills/issues) with the agent and model you used, the prompt, and what the agent did.

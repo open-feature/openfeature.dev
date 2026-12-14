@@ -8,19 +8,24 @@ const DEFAULT_BRANCH = 'main';
 const DEFAULT_FILE_EXTENSION = 'mdx';
 const GITHUB_ORG = 'open-feature';
 
-const SDK_NAME_TO_MCP_MAPPING: Record<string, string> = {
-  'node.js': 'nodejs',
-  'nestjs': 'nestjs',
-  'go': 'go',
-  'python': 'python',
-  'java': 'java',
-  '.net': 'dotnet',
-  'php': 'php',
-  'ruby': 'ruby',
-  'web': 'javascript',
-  'react': 'react',
-  'kotlin': 'kotlin',
-  'ios': 'swift',
+/**
+ * Maps an SDK name to its skill in https://github.com/open-feature/skills.
+ * An empty string means the SDK has no skill of its own, so only the core skill is offered.
+ */
+const SDK_NAME_TO_AGENT_SKILL: Record<string, string> = {
+  'node.js': 'openfeature-js',
+  'nestjs': 'openfeature-js',
+  'web': 'openfeature-js',
+  'react': 'openfeature-js',
+  'go': 'openfeature-go',
+  'python': 'openfeature-python',
+  'java': 'openfeature-java',
+  '.net': 'openfeature-dotnet',
+  'ruby': 'openfeature-ruby',
+  'kotlin': 'openfeature-kotlin',
+  'ios': 'openfeature-swift',
+  'dart': 'openfeature-dart',
+  'php': '',
 };
 
 /**
@@ -124,12 +129,12 @@ const fixInternalDocLinks = (content: string): string => {
 };
 
 /**
- * Add MCPInstall import statement after frontmatter
+ * Add AgentSkillsInstall import statement after frontmatter
  */
-const addMCPInstallImport = (mcpTechnology: string | undefined) => (content: string): string => {
-  if (!mcpTechnology) return content;
-  
-  const importStatement = '\nimport MCPInstall from \'@site/src/partials/mcp-install\';\n';
+const addAgentSkillsImport = (agentSkill: string | undefined) => (content: string): string => {
+  if (agentSkill === undefined) return content;
+
+  const importStatement = '\nimport AgentSkillsInstall from \'@site/src/partials/agent-skills-install\';\n';
   const frontmatterEnd = content.indexOf('-->');
   
   if (frontmatterEnd !== -1) {
@@ -141,17 +146,19 @@ const addMCPInstallImport = (mcpTechnology: string | undefined) => (content: str
 };
 
 /**
- * Insert MCPInstall component after "## Quick start" heading
+ * Insert AgentSkillsInstall component after "## Quick start" heading
  */
-const insertMCPInstallComponent = (mcpTechnology: string | undefined) => (content: string): string => {
-  if (!mcpTechnology) return content;
-  
+const insertAgentSkillsComponent = (agentSkill: string | undefined) => (content: string): string => {
+  if (agentSkill === undefined) return content;
+
   const quickStartPattern = /^#{1,4}\s+quick start$/mi;
   const match = content.match(quickStartPattern);
 
   if (match && match.index !== undefined) {
     const insertPosition = match.index + match[0].length;
-    const component = `\n\n<MCPInstall sdkTechnology="${mcpTechnology}" />\n`;
+    const component = agentSkill
+      ? `\n\n<AgentSkillsInstall skill="${agentSkill}" />\n`
+      : '\n\n<AgentSkillsInstall />\n';
     return content.slice(0, insertPosition) + component + content.slice(insertPosition);
   }
   
@@ -205,7 +212,7 @@ const markdownProcessor = (sdks: SDK[]) => {
     const fileExtension = sdk.fileExtension ?? DEFAULT_FILE_EXTENSION;
     const branch = sdk.branch ?? DEFAULT_BRANCH;
 
-    const mcpTechnology = sdk.name ? SDK_NAME_TO_MCP_MAPPING[sdk.name.toLowerCase()] : undefined;
+    const agentSkill = sdk.name ? SDK_NAME_TO_AGENT_SKILL[sdk.name.toLowerCase()] : undefined;
 
     const content = [
       carriageReturnsToNewLines,
@@ -216,10 +223,10 @@ const markdownProcessor = (sdks: SDK[]) => {
       removeExtraNewlinesBetweenSections,
       removeExtraNewlinesAtTop,
       addHeader({ name: sdk.name, repo: sdk.repo, url: repoUrl, fileName, slug: sdk.slug, id: sdk.id }),
-      addMCPInstallImport(mcpTechnology),
+      addAgentSkillsImport(agentSkill),
       replaceLinks({ url: repoUrl, branch, folder: sdk.folder }),
       fixInternalDocLinks,
-      insertMCPInstallComponent(mcpTechnology),
+      insertAgentSkillsComponent(agentSkill),
     ].reduce((currentContent, processor) => processor(currentContent), initialContent);
 
     if (sdk.includeInSupportMatrix ?? true) {
@@ -276,7 +283,7 @@ type OtherTechnology = {
 const OTHER_TECHNOLOGIES: OtherTechnology[] = [
   { repo: 'cli', id: 'cli', title: 'OpenFeature CLI', label: 'CLI', position: 1, branch: 'main' },
   { repo: 'protocol', id: 'ofrep', title: 'OpenFeature Remote Evaluation Protocol (OFREP)', label: 'OFREP', position: 2, branch: 'main', filename: 'ofrep/index.mdx' },
-  { repo: 'mcp', id: 'mcp', title: 'OpenFeature MCP Server', label: 'MCP', position: 3, branch: 'main' },
+  { repo: 'mcp', id: 'mcp', title: 'OpenFeature MCP Server', label: 'MCP', position: 4, branch: 'main' },
 ];
 
 /**

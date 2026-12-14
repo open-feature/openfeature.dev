@@ -75,10 +75,10 @@
     "@signalwire/docusaurus-plugin-llms-txt": "1.2.2",
     "@types/fs-extra": "11.0.4",
     "@types/react": "19.3.3",
-    "@typescript-eslint/eslint-plugin": "8.74.0",
-    "@typescript-eslint/parser": "8.74.0",
+    "@typescript-eslint/eslint-plugin": "8.75.0",
+    "@typescript-eslint/parser": "8.75.0",
     "eslint": "8.57.1",
-    "eslint-config-prettier": "10.1.9",
+    "eslint-config-prettier": "10.2.0",
     "eslint-mdx": "3.10.1",
     "eslint-plugin-check-file": "3.3.2",
     "eslint-plugin-import": "2.32.0",
@@ -86,7 +86,7 @@
     "eslint-plugin-mdx": "3.10.1",
     "fs-extra": "11.4.1",
     "markdownlint-cli2": "0.24.2",
-    "markdownlint-rule-max-one-sentence-per-line": "0.0.2",
+    "markdownlint-rule-max-one-sentence-per-line": "0.1.0",
     "prettier": "3.10.2",
     "svglint": "4.2.1",
     "typescript": "5.9.3",
@@ -177,7 +177,7 @@
     "rollup": "^2.80.0",
     "serialize-javascript": "^7.0.5",
     "svgo": "^3.3.3",
-    "tar": "^8.0.2",
+    "tar": "^8.0.0",
     "uuid": "^14.0.0",
     "websocket-driver": "^0.8.0",
     "yaml": "^2.8.3",
@@ -204,6 +204,7 @@
     "joi": "^17.13.6",
     "colord": "^2.9.4",
     "katex": "^0.18.2",
-    "tinypool": "^2.1.2"
+    "tinypool": "^2.1.2",
+    "css-what": "^8.1.0"
   }
 }

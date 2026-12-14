@@ -367,7 +367,6 @@ Start the node server:
 ```bash
 node 05_openfeature_with_targeting.js
 ```
-
 Make a new request:
 
 ```bash
@@ -420,6 +419,8 @@ To learn more about OpenFeature, check out the documentation [here](/docs/refere
 Specifically, you can read more about how the [evaluation API works](/docs/reference/concepts/evaluation-api/), what [tech stacks are supported](/docs/reference/sdks/), or read [more tutorials](/docs/category/getting-started/) about using OpenFeature in a variety of tech stacks.
 
 More hands-on tutorials are available on the [OpenFeature Killercoda page](https://killercoda.com/open-feature).
+
+If you use an AI coding agent, install the OpenFeature [Agent Skills](/docs/reference/other-technologies/agent-skills) so it follows the specification when it writes OpenFeature code.
 
 We strive to provide a welcoming, open community.
 If you have any questions - or just want to nerd out about feature flags - the `#OpenFeature` channel in the [CNCF Slack][cncf-slack] is the place for you.

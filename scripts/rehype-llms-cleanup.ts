@@ -48,7 +48,7 @@ function transform<T extends Root | Element>(node: T): T {
       out.push(child);
       continue;
     }
-    if (hasClass(child, 'hash-link') || hasClass(child, 'mcp-install') || child.tagName === 'button') continue;
+    if (hasClass(child, 'hash-link') || hasClass(child, 'agent-skills-install') || child.tagName === 'button') continue;
 
     if (hasClass(child, 'video-container')) {
       const href = findAll(child, (n) => n.type === 'element' && n.tagName === 'a')[0]?.properties?.href;
