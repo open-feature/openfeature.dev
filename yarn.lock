@@ -8494,7 +8494,7 @@ __metadata:
     instantsearch-itemsjs-adapter: "npm:^1.1.5"
     itemsjs: "npm:^2.1.25"
     markdownlint-cli2: "npm:0.24.2"
-    markdownlint-rule-max-one-sentence-per-line: "npm:0.0.2"
+    markdownlint-rule-max-one-sentence-per-line: "npm:0.1.0"
     mermaid: "npm:11.17.2"
     postcss: "npm:^8.5.10"
     prettier: "npm:3.10.2"
@@ -12461,19 +12461,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"markdownlint-rule-helpers@npm:~0.18.0":
-  version: 0.18.0
-  resolution: "markdownlint-rule-helpers@npm:0.18.0"
-  checksum: 10c0/6bdc05b4e71e0a70357882b81822dd5753fd4054a4281e0afed8533385b4c3e57d26a9ba4eb9e297e234593955a7654140fa871891a00108ff0fdfa8bf68e23b
+"markdownlint-rule-helpers@npm:^0.31.0":
+  version: 0.31.0
+  resolution: "markdownlint-rule-helpers@npm:0.31.0"
+  checksum: 10c0/7c188e06d717e517da0c1f8f4aba1864247d81be88e76c5dbff7d2850644b5db20063c530c2985d55a052d04f83a59faf288b4dcf0bac881348defe2fc58bda4
   languageName: node
   linkType: hard
 
-"markdownlint-rule-max-one-sentence-per-line@npm:0.0.2":
-  version: 0.0.2
-  resolution: "markdownlint-rule-max-one-sentence-per-line@npm:0.0.2"
+"markdownlint-rule-max-one-sentence-per-line@npm:0.1.0":
+  version: 0.1.0
+  resolution: "markdownlint-rule-max-one-sentence-per-line@npm:0.1.0"
   dependencies:
-    markdownlint-rule-helpers: "npm:~0.18.0"
-  checksum: 10c0/2f026c1afca59fd50a3631504d7dd607ffa8d5d439aed646a976e6d0294a91f79bf34e942850f317ec661e99487748ea9ddba643c2cd5f311d4d04607babfbcf
+    markdownlint-rule-helpers: "npm:^0.31.0"
+  checksum: 10c0/0a455ca6842935e057a65cec4feaa7f9cd945d0f686b4bbb5b38e21434a328ec912936091b4d4451af587b28a8b116c058d926b72db4a1180ce46a7e0dd44f23
   languageName: node
   linkType: hard
 
