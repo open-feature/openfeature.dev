@@ -1,7 +1,7 @@
 ---
 title: 'Service Mesh vs. OpenFeature: The Showdown'
 description: 'Service meshes and OpenFeature can both handle canary and progressive rollouts. We compare the two approaches honestly: where each one wins, what each one costs, and how they work together.'
-date: 2026-10-10
+date: 2026-12-15
 categories: ['OpenFeature', 'Feature Flags', 'CloudNative']
 tags: [service mesh, progressive delivery, canary, feature flags, opentelemetry]
 slug: 'service-mesh-vs-openfeature'
