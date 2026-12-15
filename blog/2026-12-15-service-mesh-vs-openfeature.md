@@ -5,6 +5,7 @@ date: 2026-12-15
 categories: ['OpenFeature', 'Feature Flags', 'CloudNative']
 tags: [service mesh, progressive delivery, canary, feature flags, opentelemetry]
 slug: 'service-mesh-vs-openfeature'
+image: /img/blog/2026-12-15-service-mesh-vs-openfeature/hero.jpg
 authors: ['aepfli']
 ---
 
@@ -16,6 +17,8 @@ We want to be honest here.
 Our goal is to show the different approaches and where each one outshines the other.
 
 <!--truncate-->
+
+*Cover photo: Simon Schrottner*
 
 ## The fundamental difference
 
