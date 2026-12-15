@@ -9,6 +9,10 @@ image: /img/blog/2026-12-15-service-mesh-vs-openfeature/hero.jpg
 authors: ['aepfli']
 ---
 
+<img src={require('@site/static/img/blog/2026-12-15-service-mesh-vs-openfeature/hero.jpg').default} alt="View from a rock ledge over a mountain valley with a highway and a river" />
+
+*Cover photo: Simon Schrottner*
+
 Service meshes and OpenFeature can both handle canary and progressive rollouts.
 Both let you reduce risk when shipping change.
 The approaches differ a lot, though, and since we keep getting asked about this, it's time to tackle it.
@@ -17,8 +21,6 @@ We want to be honest here.
 Our goal is to show the different approaches and where each one outshines the other.
 
 <!--truncate-->
-
-*Cover photo: Simon Schrottner*
 
 ## The fundamental difference
 
