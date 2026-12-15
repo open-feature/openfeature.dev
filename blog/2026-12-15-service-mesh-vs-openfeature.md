@@ -5,13 +5,8 @@ date: 2026-12-15
 categories: ['OpenFeature', 'Feature Flags', 'CloudNative']
 tags: [service mesh, progressive delivery, canary, feature flags, opentelemetry]
 slug: 'service-mesh-vs-openfeature'
-image: /img/blog/2026-12-15-service-mesh-vs-openfeature/hero.jpg
 authors: ['aepfli']
 ---
-
-<img src={require('@site/static/img/blog/2026-12-15-service-mesh-vs-openfeature/hero.jpg').default} alt="View from a rock ledge over a mountain valley with a highway and a river" />
-
-*Cover photo: Simon Schrottner*
 
 Service meshes and OpenFeature can both handle canary and progressive rollouts.
 Both let you reduce risk when shipping change.
