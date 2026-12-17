@@ -48,70 +48,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Wait for Netlify deployment and validate headers
+      - name: Validate deployed security headers
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-
-          echo "Waiting for Netlify deployment status for PR head SHA: $PR_HEAD_SHA"
-
-          # Poll for Netlify deployment status with bounded retries
-          MAX_RETRIES=30
-          RETRY_DELAY=10
-          PREVIEW_URL=""
-
-          for i in $(seq 1 $MAX_RETRIES); do
-            echo "Checking deployment status (attempt $i/$MAX_RETRIES)..."
-
-            # Get all statuses for the commit
-            STATUSES=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
-              "https://api.github.com/repos/$REPO/commits/$PR_HEAD_SHA/statuses")
-
-            # Find first successful Netlify status by iterating through statuses
-            PREVIEW_URL=$(echo "$STATUSES" | jq -r '.[] | select(.context | ascii_downcase | test("netlify"; "i")) | select(.state == "success") | .target_url' | head -1)
-            NETLIFY_STATE=$(echo "$STATUSES" | jq -r '.[] | select(.context | ascii_downcase | test("netlify"; "i")) | .state' | head -1)
-
-            if [ -n "$PREVIEW_URL" ] && [ "$PREVIEW_URL" != "null" ]; then
-              echo "Netlify deployment successful: $PREVIEW_URL"
-              break
-            fi
-
-            # Check if there's a failed Netlify deployment
-            if [ "$NETLIFY_STATE" = "error" ] || [ "$NETLIFY_STATE" = "failure" ]; then
-              echo "Netlify deployment failed with state: $NETLIFY_STATE"
-              exit 1
-            fi
-
-            if [ $i -lt $MAX_RETRIES ]; then
-              echo "Deployment not ready yet (state: ${NETLIFY_STATE:-pending}), waiting ${RETRY_DELAY}s..."
-              sleep $RETRY_DELAY
-            fi
-          done
-
-          if [ -z "$PREVIEW_URL" ]; then
-            echo "Error: Netlify deployment did not complete successfully after $MAX_RETRIES attempts"
-            echo "This may indicate Netlify is not configured to post status updates to GitHub"
-            exit 1
-          fi
-
-          # Validate the preview URL is a valid Netlify URL (reject localhost, private networks, etc.)
-          if [[ ! "$PREVIEW_URL" =~ ^https://([a-z0-9\-]+\.)*netlify\.app(/.*)?$ ]]; then
-            echo "Error: Invalid Netlify preview URL: $PREVIEW_URL"
-            echo "URL must be a valid Netlify domain"
-            exit 1
-          fi
-
-          # Additional security: reject localhost, private IPs, metadata service
-          if [[ "$PREVIEW_URL" =~ (localhost|127\.0\.0\.1|0\.0\.0\.0|169\.254\.169\.254|metadata) ]]; then
-            echo "Error: Potentially malicious URL rejected: $PREVIEW_URL"
-            exit 1
-          fi
-
-          echo "Validating security headers on: $PREVIEW_URL"
-          DEPLOY_URL="$PREVIEW_URL" bash scripts/check-security-headers.sh
+        run: bash scripts/check-security-headers.sh
 
   ci-gate:
     name: CI Gate

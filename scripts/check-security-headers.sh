@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 
 # Validate security headers on deployed site
-# Usage: DEPLOY_URL=https://site.com bash scripts/check-security-headers.sh
+# Usage:
+#   Mode A (explicit URL): DEPLOY_URL=https://site.com bash scripts/check-security-headers.sh
+#   Mode B (GitHub Actions): GH_TOKEN=xxx PR_HEAD_SHA=xxx REPO=xxx bash scripts/check-security-headers.sh
 
 set -euo pipefail
 
 DEPLOY_URL="${DEPLOY_URL:-}"
+GH_TOKEN="${GH_TOKEN:-}"
+PR_HEAD_SHA="${PR_HEAD_SHA:-}"
+REPO="${REPO:-}"
 MAX_RETRIES=5
 RETRY_DELAY=10
 
@@ -27,9 +32,101 @@ log_warning() {
   echo -e "${YELLOW}⚠️  $1${NC}" >&2
 }
 
-if [ -z "$DEPLOY_URL" ]; then
+# Mode A: Explicit DEPLOY_URL provided
+if [ -n "$DEPLOY_URL" ]; then
+  log_success "Using explicit DEPLOY_URL: $DEPLOY_URL"
+# Mode B: GitHub Actions discovery mode
+elif [ -n "$GH_TOKEN" ] && [ -n "$PR_HEAD_SHA" ] && [ -n "$REPO" ]; then
+  log_success "Discovering Netlify deployment for PR head SHA: $PR_HEAD_SHA"
+
+  # Poll for Netlify deployment status with bounded retries
+  DISCOVERY_MAX_RETRIES=30
+  DISCOVERY_RETRY_DELAY=10
+  PREVIEW_URL=""
+
+  for i in $(seq 1 $DISCOVERY_MAX_RETRIES); do
+    echo "Checking deployment status (attempt $i/$DISCOVERY_MAX_RETRIES)..." >&2
+
+    # Get all statuses for the commit
+    STATUSES=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
+      "https://api.github.com/repos/$REPO/commits/$PR_HEAD_SHA/statuses" 2>&1)
+
+    # Check for API errors
+    if echo "$STATUSES" | grep -q "API rate limit exceeded"; then
+      log_error "GitHub API rate limit exceeded"
+      exit 1
+    fi
+
+    if echo "$STATUSES" | grep -q "Bad credentials"; then
+      log_error "Invalid GitHub token"
+      exit 1
+    fi
+
+    if echo "$STATUSES" | grep -q "Not Found"; then
+      log_error "Repository or commit not found"
+      exit 1
+    fi
+
+    # Find Netlify deploy-preview status
+    # Look for contexts containing "netlify" and "deploy-preview"
+    # This specifically targets preview deployments, not production
+    PREVIEW_URL=$(echo "$STATUSES" | jq -r '.[] | select(.context | ascii_downcase | test("netlify")) | select(.context | ascii_downcase | test("deploy-preview")) | select(.state == "success") | .target_url' | head -1)
+    NETLIFY_STATE=$(echo "$STATUSES" | jq -r '.[] | select(.context | ascii_downcase | test("netlify")) | select(.context | ascii_downcase | test("deploy-preview")) | .state' | head -1)
+
+    if [ -n "$PREVIEW_URL" ] && [ "$PREVIEW_URL" != "null" ]; then
+      echo "Netlify deployment successful: $PREVIEW_URL" >&2
+      break
+    fi
+
+    # Check if there's a failed Netlify deployment
+    if [ "$NETLIFY_STATE" = "error" ] || [ "$NETLIFY_STATE" = "failure" ]; then
+      log_error "Netlify deployment failed with state: $NETLIFY_STATE"
+      exit 1
+    fi
+
+    if [ $i -lt $DISCOVERY_MAX_RETRIES ]; then
+      echo "Deployment not ready yet (state: ${NETLIFY_STATE:-pending}), waiting ${DISCOVERY_RETRY_DELAY}s..." >&2
+      sleep $DISCOVERY_RETRY_DELAY
+    fi
+  done
+
+  if [ -z "$PREVIEW_URL" ]; then
+    log_error "Netlify deployment did not complete successfully after $DISCOVERY_MAX_RETRIES attempts"
+    log_error "This may indicate Netlify is not configured to post status updates to GitHub"
+    exit 1
+  fi
+
+  # Validate the preview URL is a valid Netlify URL
+  if [[ ! "$PREVIEW_URL" =~ ^https://([a-z0-9\-]+\.)*netlify\.app(/.*)?$ ]]; then
+    log_error "Invalid Netlify preview URL: $PREVIEW_URL"
+    log_error "URL must be a valid Netlify domain"
+    exit 1
+  fi
+
+  # Additional security: reject localhost, private IPs, metadata service
+  if [[ "$PREVIEW_URL" =~ (localhost|127\.0\.0\.1|0\.0\.0\.0|169\.254\.169\.254|metadata) ]]; then
+    log_error "Potentially malicious URL rejected: $PREVIEW_URL"
+    exit 1
+  fi
+
+  # Reject URLs with embedded credentials
+  if [[ "$PREVIEW_URL" =~ @.*:[^/]+@ ]]; then
+    log_error "URL with embedded credentials rejected: $PREVIEW_URL"
+    exit 1
+  fi
+
+  # Reject non-standard ports
+  if [[ "$PREVIEW_URL" =~ :[0-9]+/ ]] && [[ ! "$PREVIEW_URL" =~ :443/ ]]; then
+    log_error "URL with non-standard port rejected: $PREVIEW_URL"
+    exit 1
+  fi
+
+  DEPLOY_URL="$PREVIEW_URL"
+  log_success "Discovered Netlify preview URL: $DEPLOY_URL"
+else
   log_error "DEPLOY_URL environment variable not set"
   log_error "Usage: DEPLOY_URL=https://site.com bash scripts/check-security-headers.sh"
+  log_error "Or set GH_TOKEN, PR_HEAD_SHA, and REPO for GitHub Actions discovery mode"
   exit 1
 fi
 
