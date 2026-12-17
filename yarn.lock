@@ -6174,7 +6174,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"algoliasearch-helper@npm:3.30.4, algoliasearch-helper@npm:^3.26.0":
+"algoliasearch-helper@npm:3.31.0":
+  version: 3.31.0
+  resolution: "algoliasearch-helper@npm:3.31.0"
+  dependencies:
+    "@algolia/events": "npm:^4.0.1"
+  peerDependencies:
+    algoliasearch: ">= 3.1 < 6"
+  checksum: 10c0/6d5a492059d3b2cfde58754c3118fba14c62d40ea03fcf1b8fae9382999bea458b1479ab62932639b06be9fb4492f1c717c4268ed2f222ef6ddfef02bb982e0f
+  languageName: node
+  linkType: hard
+
+"algoliasearch-helper@npm:^3.26.0":
   version: 3.30.4
   resolution: "algoliasearch-helper@npm:3.30.4"
   dependencies:
@@ -11301,18 +11312,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"instantsearch-ui-components@npm:0.47.0":
-  version: 0.47.0
-  resolution: "instantsearch-ui-components@npm:0.47.0"
+"instantsearch-ui-components@npm:0.48.0":
+  version: 0.48.0
+  resolution: "instantsearch-ui-components@npm:0.48.0"
   dependencies:
     "@swc/helpers": "npm:0.5.18"
-  checksum: 10c0/2efa1568608cba7975d9c4ebbe1c3d474d5a38e85dff98f9737e53c733f21fa964c3337553af89ec445dba0592a807a134ab1af00b5ca53ad8602f6feae21c93
+  checksum: 10c0/907fad2b67870509723487fdacf338e41564a1e213ecd653e8a38fa810ca56682fe52ef68645bbbc9285bcd662bb8ec7300023cfafcc705831aaae430c870944
   languageName: node
   linkType: hard
 
-"instantsearch.js@npm:4.124.0":
-  version: 4.124.0
-  resolution: "instantsearch.js@npm:4.124.0"
+"instantsearch.js@npm:4.125.0":
+  version: 4.125.0
+  resolution: "instantsearch.js@npm:4.125.0"
   dependencies:
     "@algolia/events": "npm:^4.0.1"
     "@swc/helpers": "npm:0.5.18"
@@ -11320,17 +11331,17 @@ __metadata:
     "@types/google.maps": "npm:^3.55.12"
     "@types/hogan.js": "npm:^3.0.0"
     "@types/qs": "npm:^6.5.3"
-    algoliasearch-helper: "npm:3.30.4"
+    algoliasearch-helper: "npm:3.31.0"
     hogan.js: "npm:^3.0.2"
     htm: "npm:^3.0.0"
-    instantsearch-ui-components: "npm:0.47.0"
+    instantsearch-ui-components: "npm:0.48.0"
     preact: "npm:^10.10.0"
     qs: "npm:^6.5.1"
     react: "npm:>= 0.14.0"
     search-insights: "npm:^2.17.2"
   peerDependencies:
     algoliasearch: ">= 3.1 < 6"
-  checksum: 10c0/349fbea354a422d9117bab5abaf5f775fc671a6d1ec924bc97561c9bba145c53684aae810c0e22e261649dd639e9bbad48b7b120fd2a8f6f499f18611d48922b
+  checksum: 10c0/6142e85d0b17832cab29b3911ff10b6d849782e29a68f947b91ec764ff8b805564aba3bb0b5c82b42e9c1f418b57a3ac443811c852db5ac14d0207073f63dd0f
   languageName: node
   linkType: hard
 
@@ -15981,34 +15992,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-instantsearch-core@npm:7.56.0":
-  version: 7.56.0
-  resolution: "react-instantsearch-core@npm:7.56.0"
+"react-instantsearch-core@npm:7.57.0":
+  version: 7.57.0
+  resolution: "react-instantsearch-core@npm:7.57.0"
   dependencies:
     "@swc/helpers": "npm:0.5.18"
-    algoliasearch-helper: "npm:3.30.4"
-    instantsearch.js: "npm:4.124.0"
+    algoliasearch-helper: "npm:3.31.0"
+    instantsearch.js: "npm:4.125.0"
     use-sync-external-store: "npm:^1.0.0"
   peerDependencies:
     algoliasearch: ">= 3.1 < 6"
     react: ">= 16.8.0 < 20"
-  checksum: 10c0/482c6402dbd2f76dfcc0754ae67724ea1f3e9a207e46e6c2bd742146db11aa5f4b7b1ef57dbd76645cc67a84aea0ca6e4152ae47ed9405a54703789eafd83196
+  checksum: 10c0/deba0435306cc714a083a79f962cf991dd6f6b609121952cf501db97215f549f6799be46ef0c097edec353731375938c1d6149710ca56bd110df9636ba465168
   languageName: node
   linkType: hard
 
 "react-instantsearch@npm:^7.15.8":
-  version: 7.56.0
-  resolution: "react-instantsearch@npm:7.56.0"
+  version: 7.57.0
+  resolution: "react-instantsearch@npm:7.57.0"
   dependencies:
     "@swc/helpers": "npm:0.5.18"
-    instantsearch-ui-components: "npm:0.47.0"
-    instantsearch.js: "npm:4.124.0"
-    react-instantsearch-core: "npm:7.56.0"
+    instantsearch-ui-components: "npm:0.48.0"
+    instantsearch.js: "npm:4.125.0"
+    react-instantsearch-core: "npm:7.57.0"
   peerDependencies:
     algoliasearch: ">= 3.1 < 6"
     react: ">= 16.8.0 < 20"
     react-dom: ">= 16.8.0 < 20"
-  checksum: 10c0/277f6c69df564521cb4ff8c0958847e4b1a9993222efc5d8ddab161258638878cc16333bc0b5d23c12f33459a8c22a34c19a39696492f0e21d6964f15d840989
+  checksum: 10c0/8a855d773934b3c9ee749a412dac914fe1a77f7d15c0820fefb1117dcbd712bc05225351ea88924b1ae13571ffdf3e93bf1b2363f33ba244dbda50e2370a36e4
   languageName: node
   linkType: hard
 
