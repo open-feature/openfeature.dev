@@ -32,6 +32,7 @@ import { Prefab } from './prefab';
 import { Railflag } from './railflag';
 import { Reflag } from './reflag';
 import { Satee } from './satee';
+import { Signpost } from './signpost';
 import { Split } from './split';
 import { Switchbox } from './switchbox';
 import { Unleash } from './unleash';
@@ -131,6 +132,7 @@ export const PROVIDERS: Provider[] = [
   Superposition,
   Flagward,
   Flagtide,
+  Signpost,
 ];
 
 // Map of provider name to technology to child technologies
