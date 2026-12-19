@@ -686,8 +686,8 @@
         "path": "/docs/reference/sdks/server/rust#eventing"
       },
       "Tracking": {
-        "status": "❓",
-        "path": "/docs/reference/sdks/server/rust"
+        "status": "✅",
+        "path": "/docs/reference/sdks/server/rust#tracking"
       },
       "Transaction Context Propagation": {
         "status": "❓",
