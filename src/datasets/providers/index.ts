@@ -31,6 +31,7 @@ import { PostHog } from './posthog';
 import { Prefab } from './prefab';
 import { Railflag } from './railflag';
 import { Reflag } from './reflag';
+import { Rollgate } from './rollgate';
 import { Satee } from './satee';
 import { Split } from './split';
 import { Switchbox } from './switchbox';
@@ -110,6 +111,7 @@ export const PROVIDERS: Provider[] = [
   Prefab,
   Railflag,
   Reflag,
+  Rollgate,
   Satee,
   Split,
   Statsig,
