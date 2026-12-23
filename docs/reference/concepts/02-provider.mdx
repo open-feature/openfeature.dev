@@ -14,8 +14,8 @@ They provide an abstraction between the underlying flag management system and th
 Providers can wrap a vendor SDK, call a bespoke flag evaluation REST API, or even parse some locally stored file to resolve flag values.
 This allows the underlying flag evaluation logic to be changed without requiring a major code refactor.
 
-An [application integrator](/specification/glossary#application-integrator) can register one provider at a time.
-Registering an additional provider will override any previously configured providers.
+An [application integrator](/specification/glossary#application-integrator) registers a default provider, and can [bind additional providers to domains](#binding-providers-to-domains).
+Registering a provider replaces the one previously registered as the default, or for the same domain.
 If no provider is set, OpenFeature will [no-op](<https://en.wikipedia.org/wiki/NOP_(code)>) and return the default value passed to the evaluation API.
 
 Providers are set through the [evaluation API](./evaluation-api#setting-a-provider).
@@ -80,9 +80,10 @@ However, the following items should be used in the package name:
 
 An example of what it could look like in NPM: `@openfeature/flagd-provider`
 
-### Domain scoped providers
+### Binding providers to domains
 
-OpenFeature supports multiple providers [domain-scoped](https://openfeature.dev/specification/glossary/#domain) to multiple clients in a single application.
+OpenFeature supports using multiple providers in a single application by binding each one to a [domain](/specification/glossary#domain).
+Clients created with that domain use the bound provider, and all other clients use the default provider.
 This allows teams to scope flag evaluation to a particular flag management system, making it easier for developers to mix and match providers based on their needs, all from a unified SDK.
 
 ```typescript
@@ -93,7 +94,167 @@ const clientA = OpenFeature.getClient('ProviderA');
 const clientB = OpenFeature.getClient('ProviderB');
 ```
 
+A single provider instance can be bound to more than one domain.
+It's initialized only once, and it's shut down only after its last binding is removed.
+Providers that keep state for one particular domain can prevent this by declaring themselves [domain-scoped](#domain-scoped-providers).
+
 > To learn more, please refer to the [OpenFeature Enhancement Proposal](https://github.com/open-feature/ofep/blob/main/OFEP/provider-client-mapping.md) or [spec change](https://openfeature.dev/specification/sections/flag-evaluation/#requirement-113).
+
+### Initializing with the bound domain
+
+When the SDK [initializes a provider](/specification/sections/providers#requirement-241), it passes the global [evaluation context](./evaluation-context) and the domain the provider is bound to.
+In the web SDK, if you [set a context for the domain](/docs/reference/sdks/client/web#manage-evaluation-context-for-domains) when registering the provider, it receives that context instead of the global one.
+The domain it receives depends on how it's registered:
+
+- A provider bound to a named domain receives that domain.
+- The default provider receives no domain.
+- A provider instance bound to several domains is initialized once, with the domain it was first registered under.
+
+Providers can use the domain to keep domain-specific state apart.
+A common case is a persistent cache: two providers that store flag values in the same place, such as the browser's `localStorage`, can include the domain in their storage key so they don't overwrite each other's data.
+
+Accepting the domain is optional.
+Providers whose initialization function only takes the evaluation context keep working.
+
+<Tabs groupId="code">
+<TabItem value="js" label="TypeScript">
+
+```ts
+import { EvaluationContext, Provider } from '@openfeature/web-sdk';
+
+export class MyCachingProvider implements Provider {
+  readonly metadata = {
+    name: 'My Caching Provider',
+  } as const;
+
+  readonly runsOn = 'client';
+
+  private storageKey = 'my-provider';
+
+  async initialize(context?: EvaluationContext, domain?: string): Promise<void> {
+    // domain is undefined when this is the default provider
+    if (domain) {
+      this.storageKey = `my-provider:${domain}`;
+    }
+    // load cached flag values from localStorage.getItem(this.storageKey)
+  }
+
+  // Implement the required resolve*Evaluation methods shown in the examples below.
+}
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+import dev.openfeature.sdk.EvaluationContext;
+import dev.openfeature.sdk.FeatureProvider;
+import dev.openfeature.sdk.Metadata;
+
+public class MyCachingProvider implements FeatureProvider {
+    private String cacheNamespace = "my-provider";
+
+    @Override
+    public Metadata getMetadata() {
+        return () -> "My Caching Provider";
+    }
+
+    @Override
+    public void initialize(EvaluationContext evaluationContext, String domain) throws Exception {
+        // domain is null when this is the default provider
+        if (domain != null) {
+            this.cacheNamespace = "my-provider:" + domain;
+        }
+        // load cached flag values stored under cacheNamespace
+    }
+
+    // Implement the required evaluation methods shown in the examples below.
+}
+```
+
+</TabItem>
+</Tabs>
+
+:::note
+
+The bound domain parameter and domain-scoped providers were added to the specification in [version 0.9.0](https://github.com/open-feature/spec/releases/tag/v0.9.0).
+SDKs adopt new spec versions at their own pace, so check the documentation of [your SDK](/docs/reference/sdks) to see whether it supports them.
+
+:::
+
+### Domain-scoped providers
+
+Most providers don't keep any state tied to a domain, so a single instance can safely serve several domains.
+A provider that does, such as one that stores its cache under the domain, can [declare itself _domain-scoped_](/specification/sections/providers#requirement-243).
+The SDK then [binds that instance to at most one domain](/specification/sections/flag-evaluation#conditional-requirement-1181), so the domain passed to its initialization function is the only one it will ever serve.
+
+When a provider is domain-scoped:
+
+- Binding the instance to a second domain fails, for example by throwing an error, and the existing binding is kept.
+- Registering the instance as the default provider counts as a binding, so it can't be both the default provider and bound to a named domain.
+- Registering the instance again for the domain it's already bound to is allowed.
+
+To use a domain-scoped provider for several domains, create one instance for each domain.
+
+<Tabs groupId="code">
+<TabItem value="js" label="TypeScript">
+
+```ts
+export class MyCachingProvider implements Provider {
+  readonly domainScoped = true;
+
+  // ...
+}
+```
+
+```ts
+const checkoutProvider = new MyCachingProvider();
+OpenFeature.setProvider('checkout', checkoutProvider);
+
+// a separate instance for each domain
+OpenFeature.setProvider('search', new MyCachingProvider());
+
+// throws, because this instance is already bound to 'checkout'
+OpenFeature.setProvider('search', checkoutProvider);
+```
+
+</TabItem>
+<TabItem value="java" label="Java">
+
+```java
+public class MyCachingProvider implements FeatureProvider {
+    @Override
+    public boolean isDomainScoped() {
+        return true;
+    }
+
+    // ...
+}
+```
+
+```java
+OpenFeatureAPI api = OpenFeatureAPI.getInstance();
+
+MyCachingProvider checkoutProvider = new MyCachingProvider();
+api.setProvider("checkout", checkoutProvider);
+
+// a separate instance for each domain
+api.setProvider("search", new MyCachingProvider());
+
+// throws IllegalArgumentException, because this instance is already bound to "checkout"
+api.setProvider("search", checkoutProvider);
+```
+
+</TabItem>
+</Tabs>
+
+A domain-scoped provider must use the domain it receives during initialization.
+Otherwise, declaring itself domain-scoped has no effect.
+SDKs can't always detect this, so make sure your provider keys its domain-specific state on that domain.
+
+The SDK only checks the provider instance you register.
+A [Multi-Provider](#multi-provider-support) doesn't take on the domain-scoped declaration of the providers it wraps, so it can still be bound to several domains, and each wrapped provider is initialized only with the first domain.
+If a Multi-Provider wraps a domain-scoped provider, create a separate Multi-Provider, with its own wrapped instances, for each domain.
 
 ### Multi-Provider support
 
@@ -490,6 +651,7 @@ Here is a checklist of important considerations when implementing a provider.
     'Flag-keys are transformed appropriately for the underlying backend (OpenFeature defines no restrictions in valid flag keys).',
     'Context is transformed appropriately for the underlying backend.',
     'Provider is named according to the [naming conventions](https://openfeature.dev/docs/reference/concepts/provider#naming-recommendations)',
+    'If the provider keeps state specific to a domain (such as a persistent cache), it uses the bound domain supplied during initialization and declares itself [domain-scoped](https://openfeature.dev/docs/reference/concepts/provider#domain-scoped-providers).',
   ]}
 />
 
