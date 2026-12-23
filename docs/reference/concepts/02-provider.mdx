@@ -249,7 +249,7 @@ api.setProvider("search", checkoutProvider);
 </Tabs>
 
 A domain-scoped provider must use the domain it receives during initialization.
-Otherwise, declaring itself domain-scoped has no effect.
+If it ignores the domain, the SDK still limits each instance to one domain, but instances bound to different domains can still overwrite each other's state.
 SDKs can't always detect this, so make sure your provider keys its domain-specific state on that domain.
 
 The SDK only checks the provider instance you register.
