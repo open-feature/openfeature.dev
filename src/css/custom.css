@@ -368,6 +368,15 @@ article:has(.redoc-container) {
 }
 
 /*
+ * Give Firefox room to draw descenders without increasing sidebar row height.
+ * https://github.com/meta/docusaurus/issues/12299
+ */
+.theme-doc-sidebar-menu .menu__link > span {
+  padding-bottom: 1px;
+  margin-bottom: -1px;
+}
+
+/*
  * Fixes an issue where the focus ring from @tailwindcss/forms
  * overlaps with the Algolia DocSearch component's internal UI.
  */
