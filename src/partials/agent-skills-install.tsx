@@ -20,7 +20,11 @@ export default function AgentSkillsInstall({ skill }: AgentSkillsInstallProps) {
   const skills = ['openfeature', ...(skill ? [skill] : [])];
 
   return (
-    <details className="alert alert--info agent-skills-install" style={{ marginBottom: '1rem' }}>
+    <details
+      className="alert alert--info agent-skills-install"
+      data-skills={skills.join(',')}
+      style={{ marginBottom: '1rem' }}
+    >
       <summary className="agent-skills-install-summary">
         <strong>Using an AI coding agent?</strong>
       </summary>
