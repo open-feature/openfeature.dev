@@ -6594,13 +6594,13 @@ __metadata:
   linkType: hard
 
 "axios@npm:^1.15.0":
-  version: 1.22.0
-  resolution: "axios@npm:1.22.0"
+  version: 1.23.0
+  resolution: "axios@npm:1.23.0"
   dependencies:
     follow-redirects: "npm:^1.16.2"
     form-data: "npm:^4.0.6"
     https-proxy-agent: "npm:^5.0.1"
-  checksum: 10c0/6005369fc75b99c53502c773c4576a33a4419800841060cb0e7b3e29c076cad0f1863eeab0924e507723194d539b6e1ed5879e1d2c75af7877627eea15a334db
+  checksum: 10c0/2a77b3eafb1499abc60edb3b506f572f17bfccaade4100d96c3a8a1589e907e65c0b26525cff1e9ecb125508cfe8118015ba5ad895b2edcb0884d9e9cef12fda
   languageName: node
   linkType: hard
 
@@ -12546,18 +12546,18 @@ __metadata:
   linkType: hard
 
 "markdown-it@npm:^14.2.0":
-  version: 14.3.3
-  resolution: "markdown-it@npm:14.3.3"
+  version: 14.4.0
+  resolution: "markdown-it@npm:14.4.0"
   dependencies:
     argparse: "npm:^2.0.1"
     entities: "npm:^4.5.0"
-    linkify-it: "npm:^5.0.2"
+    linkify-it: "npm:^5.0.4"
     mdurl: "npm:^2.0.0"
     punycode.js: "npm:^2.3.1"
     uc.micro: "npm:^2.1.0"
   bin:
     markdown-it: bin/markdown-it.mjs
-  checksum: 10c0/d6075ad320731d7fb9f127e496677f4e36cbdba839d7387dabf1f0d07b5c02bdffb46fb3969033817c04e60017e05d4269e4aa74bee58cc0a562a17cc0b6b8ff
+  checksum: 10c0/182b75495899ad27154a24bbf360d4f51812f65e8eb9fd0ec89e31d1b7e3ff1638741700b23b2d477cefe706cb9f26bd7bc05431ee55b2085cf4ad8b1155a653
   languageName: node
   linkType: hard
 
@@ -17151,9 +17151,9 @@ __metadata:
   linkType: hard
 
 "serialize-javascript@npm:^7.0.5":
-  version: 7.1.5
-  resolution: "serialize-javascript@npm:7.1.5"
-  checksum: 10c0/04ece616266a01044a2c1c006fafa70670b2ae8c18aff73226d21fe0c56b72c259db11bce580c29acf60ebc07d823ab685e5b7f3b0845b0330c604cdf92eae1a
+  version: 7.1.6
+  resolution: "serialize-javascript@npm:7.1.6"
+  checksum: 10c0/11c060600923183826d3210f1d658ee3c86a0a3c780a1169d7e6ec122deaad18c4ac1e5e20fe19983e05997f0499cd0fdb6d945ad48287eb69a3cc409d2340c8
   languageName: node
   linkType: hard
 
@@ -18115,9 +18115,9 @@ __metadata:
   linkType: hard
 
 "tar@npm:^8.0.0":
-  version: 8.1.12
-  resolution: "tar@npm:8.1.12"
-  checksum: 10c0/1468caaa2414da3e98290f83872dc4c45823a0c930a8509938ef5a836e43f2f267488ad319f5dc641615c555b93970fc77ad6dd23710d92238e1df0bf011febf
+  version: 8.2.1
+  resolution: "tar@npm:8.2.1"
+  checksum: 10c0/05d4f131464f5c969c9112a1a659b229196fe0db67ca718eba94b240270654edc1b634ad2d4ba3c2cb82b18edee924f2db1e51675f411fe9549deee98f7b601a
   languageName: node
   linkType: hard
 
