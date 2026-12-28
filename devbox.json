@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.11.1/.schema/devbox.schema.json",
-  "packages": ["nodejs@24.22.3"],
+  "packages": ["nodejs@24.24.0"],
   "env": {
     "DEVBOX_COREPACK_ENABLED": "true"
   },
