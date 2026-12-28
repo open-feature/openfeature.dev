@@ -21,15 +21,15 @@ YELLOW='\033[0;33m'
 NC='\033[0m' # No Color
 
 log_error() {
-  echo -e "${RED}❌ $1${NC}" >&2
+  echo -e "${RED}ERROR: $1${NC}" >&2
 }
 
 log_success() {
-  echo -e "${GREEN}✅ $1${NC}"
+  echo -e "${GREEN}SUCCESS: $1${NC}"
 }
 
 log_warning() {
-  echo -e "${YELLOW}⚠️  $1${NC}" >&2
+  echo -e "${YELLOW}WARNING: $1${NC}" >&2
 }
 
 # Mode A: Explicit DEPLOY_URL provided

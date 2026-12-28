@@ -13,12 +13,12 @@ PASS=0
 FAIL=0
 
 log_pass() {
-  echo -e "${GREEN}✅ PASS${NC}: $1"
+  echo -e "${GREEN}PASS${NC}: $1"
   PASS=$((PASS + 1))
 }
 
 log_fail() {
-  echo -e "${RED}❌ FAIL${NC}: $1"
+  echo -e "${RED}FAIL${NC}: $1"
   FAIL=$((FAIL + 1))
 }
 
