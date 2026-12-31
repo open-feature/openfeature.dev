@@ -12353,11 +12353,11 @@ __metadata:
   linkType: hard
 
 "linkify-it@npm:^5.0.2":
-  version: 5.0.4
-  resolution: "linkify-it@npm:5.0.4"
+  version: 5.0.5
+  resolution: "linkify-it@npm:5.0.5"
   dependencies:
     uc.micro: "npm:^2.0.0"
-  checksum: 10c0/1cdfe9886896fec33b7b4832f2d327a62cec3b1dc00f36f306af58e9a1a82098cfa913141d7fac18976e5f45813b64b277949b519ef0713b2f8df42546f4f499
+  checksum: 10c0/5387d1aa6324d0567244d96331df62171372cda16ee656b4cfd975628664289551bcc14176d145d3ed06bed8168e08b1c659095617bd8135cbc2a41c491b534f
   languageName: node
   linkType: hard
 
