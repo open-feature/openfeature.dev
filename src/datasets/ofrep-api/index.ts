@@ -10,6 +10,7 @@ import { Flaghoist } from './flaghoist';
 import { Flipswitch } from './flipswitch';
 import { PydanticLogfire } from './pydantic-logfire';
 import { Togul } from './togul';
+import { Signpost } from './signpost';
 export type OFREPElement = Omit<EcosystemElement, 'allTechnologies' | 'technology' | 'category'>;
 
 export const ECOSYSTEM_OFREP_APIS: OFREPElement[] = [
@@ -23,6 +24,7 @@ export const ECOSYSTEM_OFREP_APIS: OFREPElement[] = [
   Goff,
   PydanticLogfire,
   Togul,
+  Signpost,
 ]
   .map(
     (api): OFREPElement => ({
