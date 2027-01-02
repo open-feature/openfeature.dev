@@ -4,6 +4,7 @@ import { EcosystemElement } from '../types';
 import { Goff } from './goff';
 import { Flipt } from './flipt';
 import { Flagd } from './flagd';
+import { CompanyFlags } from './companyflags';
 import { ConfigCat } from './configcat';
 import { FFlags } from './fflags';
 import { Flaghoist } from './flaghoist';
@@ -13,6 +14,7 @@ import { Togul } from './togul';
 export type OFREPElement = Omit<EcosystemElement, 'allTechnologies' | 'technology' | 'category'>;
 
 export const ECOSYSTEM_OFREP_APIS: OFREPElement[] = [
+  CompanyFlags,
   ConfigCat,
   DevCycle,
   Flagd,
