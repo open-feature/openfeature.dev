@@ -142,7 +142,7 @@ A Hook will implement one or more of these stages, performing activities related
 ### Before
 
 The _Before_ stage is evaluated before flag evaluation takes place.
-Hooks implementing the Before stage may alter the [evaluation context](./evaluation-context) or perform other side effects.
+Hooks implementing the Before stage may alter the [evaluation context](/docs/reference/concepts/evaluation-context) or perform other side effects.
 Note that Before hooks run before flag evaluation has succeeded.
 Consider this when using Before hooks.
 You may want to use [After hooks](#after) for use cases where you want to perform some side effect with an assurance that flag evaluation proceeded normally.
