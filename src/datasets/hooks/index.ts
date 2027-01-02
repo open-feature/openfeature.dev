@@ -4,9 +4,10 @@ import { Validation } from './validation';
 import { Debounce } from './debounce';
 import { Datadog } from './datadog';
 import { Sentry } from './sentry';
+import { Paymos } from './paymos';
 import { Category, EcosystemElement, Technology } from '../types';
 
-export const ECOSYSTEM_HOOKS: EcosystemElement[] = [OpenTelemetry, Validation, Datadog, Sentry, Debounce]
+export const ECOSYSTEM_HOOKS: EcosystemElement[] = [OpenTelemetry, Validation, Datadog, Sentry, Debounce, Paymos]
   .map((hook) => {
     return hook.technologies.map(({ vendorOfficial, technology, href, category }): EcosystemElement => {
       return {
