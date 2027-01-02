@@ -36,13 +36,33 @@ jobs:
       - name: Test
         run: make test
 
+  security-headers:
+    runs-on: ubuntu-latest
+    needs: build-lint
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      statuses: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate deployed security headers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: bash scripts/check-security-headers.sh
+
   ci-gate:
     name: CI Gate
     if: always()
-    needs: [build-lint]
+    needs: [build-lint, security-headers]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: open-feature/.github/actions/ci-gate@ce08d12fe76df42671d9fe1c4ef973c6f9ca71ec # main
         with:
           needs-json: ${{ toJSON(needs) }}
+          allowed-skips: security-headers
