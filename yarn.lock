@@ -3971,7 +3971,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mdx-js/react@npm:3.1.1, @mdx-js/react@npm:^3.0.0":
+"@mdx-js/react@npm:3.2.0":
+  version: 3.2.0
+  resolution: "@mdx-js/react@npm:3.2.0"
+  dependencies:
+    "@types/mdx": "npm:^2.0.0"
+  peerDependencies:
+    "@types/react": ">=16"
+    react: ">=16"
+  checksum: 10c0/96b257444a58e8709be176a79d9bddd7a2057c52956ea17a7373ff9ef01ecc85f9b2489b3d6a3d2caef290417d8c66da6c89102f0590ffd9d038f1ed67ca46ff
+  languageName: node
+  linkType: hard
+
+"@mdx-js/react@npm:^3.0.0":
   version: 3.1.1
   resolution: "@mdx-js/react@npm:3.1.1"
   dependencies:
@@ -8625,7 +8637,7 @@ __metadata:
     "@fortawesome/free-solid-svg-icons": "npm:7.3.1"
     "@fortawesome/react-fontawesome": "npm:3.5.0"
     "@headlessui/react": "npm:^2.2.4"
-    "@mdx-js/react": "npm:3.1.1"
+    "@mdx-js/react": "npm:3.2.0"
     "@radix-ui/react-slot": "npm:^1.2.3"
     "@signalwire/docusaurus-plugin-llms-txt": "npm:1.2.2"
     "@tailwindcss/forms": "npm:^0.5.10"
