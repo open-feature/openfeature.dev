@@ -12554,18 +12554,18 @@ __metadata:
   linkType: hard
 
 "markdown-it@npm:^14.2.0":
-  version: 14.4.1
-  resolution: "markdown-it@npm:14.4.1"
+  version: 14.5.0
+  resolution: "markdown-it@npm:14.5.0"
   dependencies:
     argparse: "npm:^2.0.1"
     entities: "npm:^4.5.0"
-    linkify-it: "npm:^5.0.4"
+    linkify-it: "npm:^5.0.5"
     mdurl: "npm:^2.0.0"
     punycode.js: "npm:^2.3.1"
     uc.micro: "npm:^2.1.0"
   bin:
     markdown-it: bin/markdown-it.mjs
-  checksum: 10c0/a6384f6b41c95dc06f081f1e03051a7000e174ecd6914abe51871a9855b5af424570e9d7921775ceb6d5ab027abc75f39b9c5a0e9c84f30ff88738ea97705f22
+  checksum: 10c0/b14bb72d24419f3e95e1b2082c63fc01e12165c2d1acbc2aed3947e77bfe627c99ecebc1ad09b2701d1f89766736067d9f8392f0d04b537eb7c96f4dd183f885
   languageName: node
   linkType: hard
 
