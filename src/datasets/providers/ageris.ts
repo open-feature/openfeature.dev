@@ -11,5 +11,11 @@ export const Ageris: Provider = {
       href: 'https://github.com/lichtsinn/ageris#using-ageris-through-openfeature',
       category: ['Server'],
     },
+    {
+      technology: 'Rust',
+      vendorOfficial: true,
+      href: 'https://github.com/lichtsinn/ageris-rs/tree/main/openfeature',
+      category: ['Server'],
+    },
   ],
 };
