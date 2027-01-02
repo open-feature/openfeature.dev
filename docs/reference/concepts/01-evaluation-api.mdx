@@ -93,6 +93,9 @@ In larger applications, it may be helpful to create multiple clients,
 each with different configuration to fit the needs of different sub-modules.
 Clients may also be created dynamically, per each HTTP request, for instance.
 
+In SDKs that support domains, the name passed when creating a client is its [domain](/specification/glossary#domain): the client uses the provider [bound to that domain](./provider#binding-providers-to-domains), or the default provider if none is bound.
+Some providers are [domain-scoped](./provider#domain-scoped-providers) and can only be bound to one domain, so registering the same instance for a second domain fails.
+
 <Tabs groupId="code">
 <TabItem value="js" label="TypeScript">
 
