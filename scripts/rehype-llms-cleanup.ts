@@ -4,7 +4,8 @@ import type { Nodes as MdNodes, Root as MdRoot } from 'mdast';
 /**
  * Normalizes Docusaurus-rendered HTML before @signalwire/docusaurus-plugin-llms-txt
  * converts it to Markdown:
- * - drops heading permalinks, buttons, the MCP install widget, and React text separators
+ * - drops heading permalinks, buttons, and React text separators
+ * - replaces the Agent Skills install box with a short pointer and the skills.sh command
  * - replaces YouTube embeds with a plain link
  * - restores code block languages, line breaks, and diff markers from Prism output
  * - labels each tab panel instead of emitting a detached list of tab names
@@ -40,6 +41,28 @@ const diffPrefix = (line: Element): string =>
 
 const txt = (value: string): ElementContent => ({ type: 'text', value });
 
+const SKILLS_REPO = 'https://github.com/open-feature/skills';
+
+// The install box is interactive, so give agents reading the Markdown a plain pointer instead.
+const agentSkillsPointer = (node: Element): Element[] => {
+  const skills = String(node.properties?.dataSkills ?? 'openfeature')
+    .split(',')
+    .filter(Boolean);
+  const names = skills.flatMap((name, i) => [...(i ? [txt(', ')] : []), el('code', [txt(name)])]);
+  const command = `npx skills add ${SKILLS_REPO} ${skills.map((name) => `--skill ${name}`).join(' ')}`;
+  return [
+    el('p', [
+      el('strong', [txt('Agent Skills:')]),
+      txt(' AI coding agents can install the OpenFeature '),
+      el('a', [txt('Agent Skills')], { href: '/docs/reference/other-technologies/agent-skills' }),
+      txt(' for this SDK ('),
+      ...names,
+      txt('):'),
+    ]),
+    el('pre', [el('code', [txt(command)], { className: ['language-bash'] })]),
+  ];
+};
+
 function transform<T extends Root | Element>(node: T): T {
   const out: RootContent[] = [];
   for (const child of node.children) {
@@ -48,7 +71,12 @@ function transform<T extends Root | Element>(node: T): T {
       out.push(child);
       continue;
     }
-    if (hasClass(child, 'hash-link') || hasClass(child, 'agent-skills-install') || child.tagName === 'button') continue;
+    if (hasClass(child, 'hash-link') || child.tagName === 'button') continue;
+
+    if (hasClass(child, 'agent-skills-install')) {
+      out.push(...agentSkillsPointer(child));
+      continue;
+    }
 
     if (hasClass(child, 'video-container')) {
       const href = findAll(child, (n) => n.type === 'element' && n.tagName === 'a')[0]?.properties?.href;
